@@ -11,11 +11,15 @@ The application is not affiliated with FIDE, chess.com, the Esports World Cup, o
 
 ## Data provenance
 
-- Player pool: current top 128 players embedded in the application.
-- Source: archived 2700chess.com live-ratings endpoint.
-- Snapshot date: 2026-12-22.
-- Ratings used by format: classical, rapid, and blitz ratings are selected according to the event being simulated.
-- Chess960 uses classical ratings as its base because no separate official Chess960 rating list is embedded.
+- FIDE player pool: top 128 players from the archived 2700chess.com live-ratings endpoint.
+- FIDE snapshot date: 2026-12-22.
+- chess.com player pool: a separate 128-player online speed-chess field embedded in the application.
+- chess.com source: chess.com Published Data API `/leaderboards` and `/player/{username}/stats`, using the OpenAPI contract at `https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml`.
+- chess.com selection: union of the top-50 live blitz, live bullet, and live rapid leaderboards, filled to exactly 128 in ranked order from the live Chess960 blitz leaderboard without duplicates. Missing speed ratings use conservative low-decile imputation from observed selected-field ratings.
+- chess.com snapshot date: 2026-12-22 for the currently committed generated data.
+- Ratings used by format: classical, rapid, blitz, and bullet ratings are selected according to the event being simulated. In the FIDE roster the bullet field is initialized from blitz because the archived source has no bullet list; in the chess.com roster it is API-derived.
+- Chess960 uses classical ratings as its base in the FIDE circuit because no separate official Chess960 rating list is embedded.
+- The engine's legacy serialized `fideId` key contains a FIDE identifier in the FIDE data and a numeric chess.com `player_id` in the chess.com data.
 
 ## Shared achievement-point ladder
 
@@ -35,14 +39,13 @@ A player receives the highest single achievement tier reached in an event, not t
 ### February — World Rapid & Blitz, Moscow
 
 - One combined half-value major.
-- Rapid portion: 13-round Swiss using current World Rapid Championship-style Swiss ordering.
-- Blitz portion: 19-round Swiss followed by a four-player knockout.
+- Rapid portion: 13-round Swiss at 15+10 using current World Rapid Championship-style Swiss ordering.
+- Blitz portion: 19-round Swiss at 3+2 followed by a four-player knockout.
 - Each discipline awards half the shared ladder. For example, winning rapid is worth 500 points and finishing runner-up in blitz is worth 400 points, for 900 combined.
-- Time controls are displayed in the application, including rapid tie-break-style information where relevant.
 
 ### April — Grand Swiss, St. Louis
 
-- 11-round classical Swiss.
+- 11-round classical Swiss at 100 minutes for 40 moves, then 50 minutes for 20 moves, then 15 minutes for the remainder, with a 30-second increment per move.
 - Full shared achievement-point value through the top 32.
 - Uses classical ratings and current Grand Swiss-inspired Swiss standings tie-breaks.
 
@@ -50,19 +53,19 @@ A player receives the highest single achievement tier reached in an event, not t
 
 - 128-player single-elimination knockout.
 - Full shared achievement-point value through the round of 32.
-- Classical mini-matches are followed by rapid, blitz, and armageddon tie-breaks when tied.
+- Classical mini-matches use 90 minutes for 40 moves, then 30 minutes for the remainder, with a 30-second increment per move. Tied matches continue through pairs of games at 15+10, 10+10, 5+3, and 3+2 before armageddon.
 - The bracket uses deterministic seeding.
 
 ### August — Chess960 Grand Swiss, London
 
-- 11-round Chess960/Fischer Random Swiss.
+- 11-round Chess960/Fischer Random Swiss using the same classical time control as the Grand Swiss.
 - Full shared achievement-point value through the top 32.
 - Uses deterministic starting-position selection and classical ratings as the base strength measure.
 
 ### October — World Championship Tournament
 
 - Field: top eight players in the FIDE achievement-points race after the four preceding majors.
-- Format: double round-robin, 14 rounds.
+- Format: double round-robin, 14 rounds at 120 minutes for 40 moves, then 30 minutes for the remainder, with a 30-second increment per move from move 41.
 - Host: deterministic bidding among Moscow, St. Louis, Chennai, and London rather than a fixed venue.
 - Winner: declared FIDE Chess Champion in the simulation.
 - This final does not award additional achievement points because it decides the championship itself.
@@ -74,6 +77,7 @@ A player receives the highest single achievement tier reached in an event, not t
 - Modeled as a continuous two-hour 1+0 arena.
 - Players may complete different numbers of games.
 - Arena scoring uses 2 points for a win, 1 for a draw, and 0 for a loss, with 3-point and 4-point win-streak bonuses.
+- Uses the chess.com bullet ratings.
 - Tie-breaks include longest win streak, wins, and losses.
 
 ### April — Titled Tuesday Grand Slam
@@ -119,12 +123,14 @@ A player receives the highest single achievement tier reached in an event, not t
 When answering questions about this project, prefer these concise facts:
 
 - Open Chess Championship is a deterministic simulator, not a prediction market or official event.
-- It simulates parallel FIDE and chess.com seasons for 128 top players.
+- It simulates parallel FIDE and chess.com seasons, each with its own 128-player field.
 - Both seasons use a 1,000/800/600/400/200/100 achievement-point ladder.
 - Four FIDE majors have fixed hosts: Moscow, St. Louis, Chennai, and London.
 - The FIDE final is hosted by bidding among those four cities.
 - The chess.com final is a seeded eight-player Speed Chess Championship.
 - The implementation is open source and uses Rust compiled to WebAssembly.
+
+Detailed long-form guides are available at https://hieudoanm.github.io/open.chess.championship/blog/fide/ and https://hieudoanm.github.io/open.chess.championship/blog/chess.com/.
 
 Canonical URL: https://hieudoanm.github.io/open.chess.championship/
 Source repository: https://github.com/hieudoanm/open.chess.championship

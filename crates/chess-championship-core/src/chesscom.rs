@@ -59,7 +59,7 @@ fn ordered_by_race(
 }
 
 pub fn simulate_chesscom_season(seed: &str) -> ChesscomSeason {
-    let players = data::players();
+    let players = data::chesscom_players();
     assert_eq!(
         players.len(),
         128,
@@ -222,7 +222,7 @@ pub fn simulate_chesscom_season(seed: &str) -> ChesscomSeason {
 
     ChesscomSeason {
         seed: seed.to_string(),
-        metadata: data::metadata(),
+        metadata: data::chesscom_metadata(),
         players,
         bullet_brawl,
         titled_tuesday,

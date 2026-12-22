@@ -69,6 +69,7 @@ class ConversionTests(unittest.TestCase):
                 "classicalRating": 2899.0,
                 "rapidRating": 2799.0,
                 "blitzRating": 2699.0,
+                "bulletRating": 2699.0,
             },
         )
 
@@ -85,6 +86,7 @@ class ConversionTests(unittest.TestCase):
         self.assertEqual(row["classicalRating"], 2700.0)
         self.assertEqual(row["rapidRating"], 2700.0)
         self.assertEqual(row["blitzRating"], 2700.0)
+        self.assertEqual(row["bulletRating"], 2700.0)
         self.assertEqual(row["federation"], "FIDE")
         self.assertEqual(row["federationCode"], "FID")
 

@@ -25,7 +25,7 @@ cargo test --workspace
 ./crates/chess-championship-wasm/scripts/build-wasm.sh
 node crates/chess-championship-wasm/scripts/smoke-wasm.mjs
 
-pnpm players:sync           # refresh the embedded player snapshot
+pnpm players:sync           # refresh both embedded player snapshots
 cd packages/data && uv run ruff check . && uv run ruff format --check .
 ```
 
@@ -36,7 +36,7 @@ cd packages/data && uv run ruff check . && uv run ruff format --check .
 - Determinism is load-bearing — see [Simulation](simulation.md#determinism).
 - Keep `output: "export"` in the landing Next config; `basePath` is
   `/open.chess.championship` in production.
-- Generated player JSON is produced by `pnpm players:sync`; never hand-edit.
+- Generated player JSON is produced by `pnpm players:sync`; never hand-edit. The chess.com pipeline stores its OpenAPI input at `packages/data/apis/api.chess.com.yaml`.
 - Commit messages follow Conventional Commits (husky + commitlint +
   lint-staged: prettier on web files, ruff on Python).
 - Canonical brand assets live in `assets/branding/`; `packages/landing/public/`

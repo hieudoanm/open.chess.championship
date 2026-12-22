@@ -17,7 +17,10 @@ const routes = [
   ],
   ['/simulation/chess.com/esports-world-cup', 'Chess.com Esports World Cup'],
   ['/simulation/chess.com/open-rapid', 'Chess.com Open Rapid Grand Slam'],
-  ['/simulation/chess.com/speed-chess', 'Speed Chess Championship']
+  ['/simulation/chess.com/speed-chess', 'Speed Chess Championship'],
+  ['/blog', 'Blog'],
+  ['/blog/fide', 'Inside the FIDE season simulation'],
+  ['/blog/chess.com', 'Inside the chess.com season simulation']
 ] as const;
 
 for (const [route, heading] of routes) {
@@ -53,4 +56,43 @@ test('circuit selector navigates to both season hubs', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'chess.com speed race' }).first()
   ).toBeVisible();
+});
+
+test('blog index navigates to both detailed guides', async ({ page }) => {
+  await page.goto('/blog');
+  await page
+    .getByRole('link', { name: 'Inside the FIDE season simulation' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/blog\/fide\/?$/);
+  await expect(
+    page.getByRole('heading', {
+      name: 'Inside the FIDE season simulation'
+    })
+  ).toBeVisible();
+
+  await page.goto('/blog');
+  await page
+    .getByRole('link', { name: 'Inside the chess.com season simulation' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/blog\/chess\.com\/?$/);
+  await expect(
+    page.getByRole('heading', {
+      name: 'Inside the chess.com season simulation'
+    })
+  ).toBeVisible();
+});
+
+test('hierarchical back button is hidden at home and visible inside the site', async ({
+  page
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Back' })).toHaveCount(0);
+
+  await page.goto('/simulation/fide/world-cup');
+  const back = page.getByRole('link', { name: 'Back' });
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect(page).toHaveURL(/\/simulation\/fide\/?$/);
 });

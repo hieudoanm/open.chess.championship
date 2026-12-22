@@ -2,6 +2,7 @@
 branch = true
 source =
     sync_players
+    sync_chesscom_players
 
 [report]
 fail_under = 80

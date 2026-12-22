@@ -15,7 +15,8 @@
       "age": 36,
       "classicalRating": 2804.0,
       "rapidRating": 2793.2,
-      "blitzRating": 2867.0
+      "blitzRating": 2867.0,
+      "bulletRating": 2867.0
     },
     {
       "fideId": 2020009,
@@ -26,7 +27,8 @@
       "age": 34,
       "classicalRating": 2792.0,
       "rapidRating": 2701.0,
-      "blitzRating": 2711.0
+      "blitzRating": 2711.0,
+      "bulletRating": 2711.0
     },
     {
       "fideId": 2016192,
@@ -37,7 +39,8 @@
       "age": 39,
       "classicalRating": 2792.0,
       "rapidRating": 2718.0,
-      "blitzRating": 2800.0
+      "blitzRating": 2800.0,
+      "bulletRating": 2800.0
     },
     {
       "fideId": 14205483,
@@ -48,7 +51,8 @@
       "age": 21,
       "classicalRating": 2779.0,
       "rapidRating": 2755.0,
-      "blitzRating": 2725.0
+      "blitzRating": 2725.0,
+      "bulletRating": 2725.0
     },
     {
       "fideId": 14204118,
@@ -59,7 +63,8 @@
       "age": 22,
       "classicalRating": 2759.6,
       "rapidRating": 2700.5,
-      "blitzRating": 2787.0
+      "blitzRating": 2787.0,
+      "bulletRating": 2787.0
     },
     {
       "fideId": 8603405,
@@ -70,7 +75,8 @@
       "age": 27,
       "classicalRating": 2758.0,
       "rapidRating": 2704.0,
-      "blitzRating": 2709.0
+      "blitzRating": 2709.0,
+      "bulletRating": 2709.0
     },
     {
       "fideId": 5202213,
@@ -81,7 +87,8 @@
       "age": 33,
       "classicalRating": 2757.0,
       "rapidRating": 2714.0,
-      "blitzRating": 2700.0
+      "blitzRating": 2700.0,
+      "bulletRating": 2700.0
     },
     {
       "fideId": 12573981,
@@ -92,7 +99,8 @@
       "age": 23,
       "classicalRating": 2756.0,
       "rapidRating": 2730.0,
-      "blitzRating": 2789.0
+      "blitzRating": 2789.0,
+      "bulletRating": 2789.0
     },
     {
       "fideId": 24116068,
@@ -103,7 +111,8 @@
       "age": 32,
       "classicalRating": 2756.0,
       "rapidRating": 2664.3,
-      "blitzRating": 2693.0
+      "blitzRating": 2693.0,
+      "bulletRating": 2693.0
     },
     {
       "fideId": 25059530,
@@ -114,7 +123,8 @@
       "age": 21,
       "classicalRating": 2751.0,
       "rapidRating": 2728.0,
-      "blitzRating": 2692.0
+      "blitzRating": 2692.0,
+      "bulletRating": 2692.0
     },
     {
       "fideId": 12940690,
@@ -125,7 +135,8 @@
       "age": 22,
       "classicalRating": 2750.0,
       "rapidRating": 2631.0,
-      "blitzRating": 2660.0
+      "blitzRating": 2660.0,
+      "bulletRating": 2660.0
     },
     {
       "fideId": 1170546,
@@ -136,7 +147,8 @@
       "age": 28,
       "classicalRating": 2740.0,
       "rapidRating": 2678.0,
-      "blitzRating": 2718.0
+      "blitzRating": 2718.0,
+      "bulletRating": 2718.0
     },
     {
       "fideId": 5000017,
@@ -147,7 +159,8 @@
       "age": 57,
       "classicalRating": 2739.0,
       "rapidRating": 2694.0,
-      "blitzRating": 2706.0
+      "blitzRating": 2706.0,
+      "bulletRating": 2706.0
     },
     {
       "fideId": 3503240,
@@ -158,7 +171,8 @@
       "age": 43,
       "classicalRating": 2732.0,
       "rapidRating": 2641.0,
-      "blitzRating": 2604.0
+      "blitzRating": 2604.0,
+      "bulletRating": 2604.0
     },
     {
       "fideId": 12401137,
@@ -169,7 +183,8 @@
       "age": 35,
       "classicalRating": 2731.0,
       "rapidRating": 2612.0,
-      "blitzRating": 2691.0
+      "blitzRating": 2691.0,
+      "bulletRating": 2691.0
     },
     {
       "fideId": 4168119,
@@ -180,7 +195,8 @@
       "age": 36,
       "classicalRating": 2725.0,
       "rapidRating": 2731.0,
-      "blitzRating": 2734.0
+      "blitzRating": 2734.0,
+      "bulletRating": 2734.0
     },
     {
       "fideId": 35009192,
@@ -191,7 +207,8 @@
       "age": 23,
       "classicalRating": 2724.0,
       "rapidRating": 2741.0,
-      "blitzRating": 2788.0
+      "blitzRating": 2788.0,
+      "bulletRating": 2788.0
     },
     {
       "fideId": 12521213,
@@ -202,7 +219,8 @@
       "age": 25,
       "classicalRating": 2723.0,
       "rapidRating": 2582.4,
-      "blitzRating": 2597.2
+      "blitzRating": 2597.2,
+      "bulletRating": 2597.2
     },
     {
       "fideId": 8603677,
@@ -213,7 +231,8 @@
       "age": 34,
       "classicalRating": 2722.4,
       "rapidRating": 2676.0,
-      "blitzRating": 2736.0
+      "blitzRating": 2736.0,
+      "bulletRating": 2736.0
     },
     {
       "fideId": 1039784,
@@ -224,7 +243,8 @@
       "age": 27,
       "classicalRating": 2722.0,
       "rapidRating": 2603.0,
-      "blitzRating": 2620.0
+      "blitzRating": 2620.0,
+      "bulletRating": 2620.0
     },
     {
       "fideId": 13300474,
@@ -235,7 +255,8 @@
       "age": 44,
       "classicalRating": 2720.0,
       "rapidRating": 2718.7,
-      "blitzRating": 2752.0
+      "blitzRating": 2752.0,
+      "bulletRating": 2752.0
     },
     {
       "fideId": 44599790,
@@ -246,7 +267,8 @@
       "age": 15,
       "classicalRating": 2719.0,
       "rapidRating": 2549.4,
-      "blitzRating": 2595.2
+      "blitzRating": 2595.2,
+      "bulletRating": 2595.2
     },
     {
       "fideId": 738590,
@@ -257,7 +279,8 @@
       "age": 30,
       "classicalRating": 2715.0,
       "rapidRating": 2672.0,
-      "blitzRating": 2665.0
+      "blitzRating": 2665.0,
+      "bulletRating": 2665.0
     },
     {
       "fideId": 4158814,
@@ -268,7 +291,8 @@
       "age": 36,
       "classicalRating": 2714.0,
       "rapidRating": 2676.0,
-      "blitzRating": 2686.0
+      "blitzRating": 2686.0,
+      "bulletRating": 2686.0
     },
     {
       "fideId": 46616543,
@@ -279,7 +303,8 @@
       "age": 20,
       "classicalRating": 2713.0,
       "rapidRating": 2686.0,
-      "blitzRating": 2659.0
+      "blitzRating": 2659.0,
+      "bulletRating": 2659.0
     },
     {
       "fideId": 2093596,
@@ -290,7 +315,8 @@
       "age": 23,
       "classicalRating": 2712.0,
       "rapidRating": 2698.6,
-      "blitzRating": 2701.6
+      "blitzRating": 2701.6,
+      "bulletRating": 2701.6
     },
     {
       "fideId": 623539,
@@ -301,7 +327,8 @@
       "age": 36,
       "classicalRating": 2712.0,
       "rapidRating": 2701.3,
-      "blitzRating": 2739.0
+      "blitzRating": 2739.0,
+      "bulletRating": 2739.0
     },
     {
       "fideId": 12539929,
@@ -312,7 +339,8 @@
       "age": 26,
       "classicalRating": 2711.2,
       "rapidRating": 2689.0,
-      "blitzRating": 2638.0
+      "blitzRating": 2638.0,
+      "bulletRating": 2638.0
     },
     {
       "fideId": 13401319,
@@ -323,7 +351,8 @@
       "age": 41,
       "classicalRating": 2707.0,
       "rapidRating": 2665.0,
-      "blitzRating": 2594.0
+      "blitzRating": 2594.0,
+      "bulletRating": 2594.0
     },
     {
       "fideId": 25092340,
@@ -334,7 +363,8 @@
       "age": 22,
       "classicalRating": 2705.9,
       "rapidRating": 2722.6,
-      "blitzRating": 2721.0
+      "blitzRating": 2721.0,
+      "bulletRating": 2721.0
     },
     {
       "fideId": 8603820,
@@ -345,7 +375,8 @@
       "age": 32,
       "classicalRating": 2700.2,
       "rapidRating": 2679.0,
-      "blitzRating": 2722.0
+      "blitzRating": 2722.0,
+      "bulletRating": 2722.0
     },
     {
       "fideId": 2900084,
@@ -356,7 +387,8 @@
       "age": 51,
       "classicalRating": 2695.0,
       "rapidRating": 2623.0,
-      "blitzRating": 2627.0
+      "blitzRating": 2627.0,
+      "bulletRating": 2627.0
     },
     {
       "fideId": 14203987,
@@ -367,7 +399,8 @@
       "age": 24,
       "classicalRating": 2694.6,
       "rapidRating": 2615.0,
-      "blitzRating": 2585.0
+      "blitzRating": 2585.0,
+      "bulletRating": 2585.0
     },
     {
       "fideId": 5029465,
@@ -378,7 +411,8 @@
       "age": 32,
       "classicalRating": 2693.0,
       "rapidRating": 2625.0,
-      "blitzRating": 2677.0
+      "blitzRating": 2677.0,
+      "bulletRating": 2677.0
     },
     {
       "fideId": 24130737,
@@ -389,7 +423,8 @@
       "age": 31,
       "classicalRating": 2691.0,
       "rapidRating": 2701.0,
-      "blitzRating": 2726.0
+      "blitzRating": 2726.0,
+      "bulletRating": 2726.0
     },
     {
       "fideId": 13413937,
@@ -400,7 +435,8 @@
       "age": 21,
       "classicalRating": 2689.4,
       "rapidRating": 2587.2,
-      "blitzRating": 2554.4
+      "blitzRating": 2554.4,
+      "bulletRating": 2554.4
     },
     {
       "fideId": 13400924,
@@ -411,7 +447,8 @@
       "age": 39,
       "classicalRating": 2689.0,
       "rapidRating": 2640.0,
-      "blitzRating": 2659.0
+      "blitzRating": 2659.0,
+      "bulletRating": 2659.0
     },
     {
       "fideId": 13306553,
@@ -422,7 +459,8 @@
       "age": 26,
       "classicalRating": 2686.3,
       "rapidRating": 2640.0,
-      "blitzRating": 2652.0
+      "blitzRating": 2652.0,
+      "bulletRating": 2652.0
     },
     {
       "fideId": 2040506,
@@ -433,7 +471,8 @@
       "age": 25,
       "classicalRating": 2684.0,
       "rapidRating": 2664.0,
-      "blitzRating": 2658.0
+      "blitzRating": 2658.0,
+      "bulletRating": 2658.0
     },
     {
       "fideId": 8602883,
@@ -444,7 +483,8 @@
       "age": 37,
       "classicalRating": 2683.1,
       "rapidRating": 2639.0,
-      "blitzRating": 2653.0
+      "blitzRating": 2653.0,
+      "bulletRating": 2653.0
     },
     {
       "fideId": 24175439,
@@ -455,7 +495,8 @@
       "age": 24,
       "classicalRating": 2682.1,
       "rapidRating": 2658.0,
-      "blitzRating": 2645.0
+      "blitzRating": 2645.0,
+      "bulletRating": 2645.0
     },
     {
       "fideId": 24133795,
@@ -466,7 +507,8 @@
       "age": 26,
       "classicalRating": 2682.1,
       "rapidRating": 2681.0,
-      "blitzRating": 2669.0
+      "blitzRating": 2669.0,
+      "bulletRating": 2669.0
     },
     {
       "fideId": 12923044,
@@ -477,7 +519,8 @@
       "age": 22,
       "classicalRating": 2678.9,
       "rapidRating": 2497.0,
-      "blitzRating": 2554.0
+      "blitzRating": 2554.0,
+      "bulletRating": 2554.0
     },
     {
       "fideId": 14102951,
@@ -488,7 +531,8 @@
       "age": 43,
       "classicalRating": 2675.4,
       "rapidRating": 2605.0,
-      "blitzRating": 2622.0
+      "blitzRating": 2622.0,
+      "bulletRating": 2622.0
     },
     {
       "fideId": 35028600,
@@ -499,7 +543,8 @@
       "age": 20,
       "classicalRating": 2673.5,
       "rapidRating": 2552.0,
-      "blitzRating": 2589.0
+      "blitzRating": 2589.0,
+      "bulletRating": 2589.0
     },
     {
       "fideId": 1226380,
@@ -510,7 +555,8 @@
       "age": 25,
       "classicalRating": 2672.3,
       "rapidRating": 2609.0,
-      "blitzRating": 2650.0
+      "blitzRating": 2650.0,
+      "bulletRating": 2650.0
     },
     {
       "fideId": 5072786,
@@ -521,7 +567,8 @@
       "age": 27,
       "classicalRating": 2671.8,
       "rapidRating": 2612.0,
-      "blitzRating": 2562.0
+      "blitzRating": 2562.0,
+      "bulletRating": 2562.0
     },
     {
       "fideId": 2056437,
@@ -532,7 +579,8 @@
       "age": 23,
       "classicalRating": 2671.3,
       "rapidRating": 2553.0,
-      "blitzRating": 2586.0
+      "blitzRating": 2586.0,
+      "bulletRating": 2586.0
     },
     {
       "fideId": 2047640,
@@ -543,7 +591,8 @@
       "age": 26,
       "classicalRating": 2671.0,
       "rapidRating": 2694.0,
-      "blitzRating": 2703.0
+      "blitzRating": 2703.0,
+      "bulletRating": 2703.0
     },
     {
       "fideId": 25060783,
@@ -554,7 +603,8 @@
       "age": 20,
       "classicalRating": 2665.0,
       "rapidRating": 2594.0,
-      "blitzRating": 2586.0
+      "blitzRating": 2586.0,
+      "bulletRating": 2586.0
     },
     {
       "fideId": 410608,
@@ -565,7 +615,8 @@
       "age": 36,
       "classicalRating": 2665.0,
       "rapidRating": 2608.5,
-      "blitzRating": 2574.0
+      "blitzRating": 2574.0,
+      "bulletRating": 2574.0
     },
     {
       "fideId": 24651516,
@@ -576,7 +627,8 @@
       "age": 29,
       "classicalRating": 2664.0,
       "rapidRating": 2583.0,
-      "blitzRating": 2608.0
+      "blitzRating": 2608.0,
+      "bulletRating": 2608.0
     },
     {
       "fideId": 5074452,
@@ -587,7 +639,8 @@
       "age": 27,
       "classicalRating": 2663.8,
       "rapidRating": 2524.0,
-      "blitzRating": 2528.0
+      "blitzRating": 2528.0,
+      "bulletRating": 2528.0
     },
     {
       "fideId": 24101605,
@@ -598,7 +651,8 @@
       "age": 28,
       "classicalRating": 2663.0,
       "rapidRating": 2707.0,
-      "blitzRating": 2693.0
+      "blitzRating": 2693.0,
+      "bulletRating": 2693.0
     },
     {
       "fideId": 703303,
@@ -609,7 +663,8 @@
       "age": 47,
       "classicalRating": 2663.0,
       "rapidRating": 2700.0,
-      "blitzRating": 2738.0
+      "blitzRating": 2738.0,
+      "bulletRating": 2738.0
     },
     {
       "fideId": 4152956,
@@ -620,7 +675,8 @@
       "age": 39,
       "classicalRating": 2663.0,
       "rapidRating": 2616.0,
-      "blitzRating": 2586.0
+      "blitzRating": 2586.0,
+      "bulletRating": 2586.0
     },
     {
       "fideId": 24126055,
@@ -631,7 +687,8 @@
       "age": 30,
       "classicalRating": 2661.0,
       "rapidRating": 2677.0,
-      "blitzRating": 2779.0
+      "blitzRating": 2779.0,
+      "bulletRating": 2779.0
     },
     {
       "fideId": 44507356,
@@ -642,7 +699,8 @@
       "age": 18,
       "classicalRating": 2659.9,
       "rapidRating": 2539.0,
-      "blitzRating": 2599.0
+      "blitzRating": 2599.0,
+      "bulletRating": 2599.0
     },
     {
       "fideId": 14508150,
@@ -653,7 +711,8 @@
       "age": 36,
       "classicalRating": 2659.3,
       "rapidRating": 2574.6,
-      "blitzRating": 2570.5
+      "blitzRating": 2570.5,
+      "bulletRating": 2570.5
     },
     {
       "fideId": 1510045,
@@ -664,7 +723,8 @@
       "age": 27,
       "classicalRating": 2657.0,
       "rapidRating": 2557.0,
-      "blitzRating": 2633.0
+      "blitzRating": 2633.0,
+      "bulletRating": 2633.0
     },
     {
       "fideId": 5007003,
@@ -675,7 +735,8 @@
       "age": 40,
       "classicalRating": 2657.0,
       "rapidRating": 2595.0,
-      "blitzRating": 2620.0
+      "blitzRating": 2620.0,
+      "bulletRating": 2620.0
     },
     {
       "fideId": 1118358,
@@ -686,7 +747,8 @@
       "age": 39,
       "classicalRating": 2655.0,
       "rapidRating": 2611.0,
-      "blitzRating": 2584.0
+      "blitzRating": 2584.0,
+      "bulletRating": 2584.0
     },
     {
       "fideId": 3805662,
@@ -697,7 +759,8 @@
       "age": 27,
       "classicalRating": 2654.0,
       "rapidRating": 2611.0,
-      "blitzRating": 2580.0
+      "blitzRating": 2580.0,
+      "bulletRating": 2580.0
     },
     {
       "fideId": 4116992,
@@ -708,7 +771,8 @@
       "age": 49,
       "classicalRating": 2654.0,
       "rapidRating": 2629.0,
-      "blitzRating": 2583.0
+      "blitzRating": 2583.0,
+      "bulletRating": 2583.0
     },
     {
       "fideId": 44155573,
@@ -719,7 +783,8 @@
       "age": 20,
       "classicalRating": 2653.8,
       "rapidRating": 2631.0,
-      "blitzRating": 2670.0
+      "blitzRating": 2670.0,
+      "bulletRating": 2670.0
     },
     {
       "fideId": 36083534,
@@ -730,7 +795,8 @@
       "age": 19,
       "classicalRating": 2648.8,
       "rapidRating": 2599.1,
-      "blitzRating": 2603.7
+      "blitzRating": 2603.7,
+      "bulletRating": 2603.7
     },
     {
       "fideId": 13515110,
@@ -741,7 +807,8 @@
       "age": 20,
       "classicalRating": 2648.0,
       "rapidRating": 2641.2,
-      "blitzRating": 2648.1
+      "blitzRating": 2648.1,
+      "bulletRating": 2648.1
     },
     {
       "fideId": 14200244,
@@ -752,7 +819,8 @@
       "age": 47,
       "classicalRating": 2648.0,
       "rapidRating": 2630.0,
-      "blitzRating": 2549.0
+      "blitzRating": 2549.0,
+      "bulletRating": 2549.0
     },
     {
       "fideId": 14117908,
@@ -763,7 +831,8 @@
       "age": 37,
       "classicalRating": 2648.0,
       "rapidRating": 2604.2,
-      "blitzRating": 2589.3
+      "blitzRating": 2589.3,
+      "bulletRating": 2589.3
     },
     {
       "fideId": 2004887,
@@ -774,7 +843,8 @@
       "age": 35,
       "classicalRating": 2648.0,
       "rapidRating": 2624.0,
-      "blitzRating": 2615.0
+      "blitzRating": 2615.0,
+      "bulletRating": 2615.0
     },
     {
       "fideId": 2285525,
@@ -785,7 +855,8 @@
       "age": 31,
       "classicalRating": 2646.8,
       "rapidRating": 2620.0,
-      "blitzRating": 2560.0
+      "blitzRating": 2560.0,
+      "bulletRating": 2560.0
     },
     {
       "fideId": 5084423,
@@ -796,7 +867,8 @@
       "age": 25,
       "classicalRating": 2646.0,
       "rapidRating": 2598.0,
-      "blitzRating": 2603.0
+      "blitzRating": 2603.0,
+      "bulletRating": 2603.0
     },
     {
       "fideId": 30901561,
@@ -807,7 +879,8 @@
       "age": 23,
       "classicalRating": 2645.6,
       "rapidRating": 2493.3,
-      "blitzRating": 2534.0
+      "blitzRating": 2534.0,
+      "bulletRating": 2534.0
     },
     {
       "fideId": 8601445,
@@ -818,7 +891,8 @@
       "age": 41,
       "classicalRating": 2645.2,
       "rapidRating": 2581.0,
-      "blitzRating": 2714.0
+      "blitzRating": 2714.0,
+      "bulletRating": 2714.0
     },
     {
       "fideId": 13409301,
@@ -829,7 +903,8 @@
       "age": 23,
       "classicalRating": 2645.0,
       "rapidRating": 2534.0,
-      "blitzRating": 2578.4
+      "blitzRating": 2578.4,
+      "bulletRating": 2578.4
     },
     {
       "fideId": 2023970,
@@ -840,7 +915,8 @@
       "age": 32,
       "classicalRating": 2645.0,
       "rapidRating": 2639.0,
-      "blitzRating": 2622.0
+      "blitzRating": 2622.0,
+      "bulletRating": 2622.0
     },
     {
       "fideId": 35093487,
@@ -851,7 +927,8 @@
       "age": 21,
       "classicalRating": 2645.0,
       "rapidRating": 2580.8,
-      "blitzRating": 2678.2
+      "blitzRating": 2678.2,
+      "bulletRating": 2678.2
     },
     {
       "fideId": 13306766,
@@ -862,7 +939,8 @@
       "age": 24,
       "classicalRating": 2644.5,
       "rapidRating": 2634.8,
-      "blitzRating": 2592.5
+      "blitzRating": 2592.5,
+      "bulletRating": 2592.5
     },
     {
       "fideId": 24125890,
@@ -873,7 +951,8 @@
       "age": 29,
       "classicalRating": 2643.6,
       "rapidRating": 2611.0,
-      "blitzRating": 2655.0
+      "blitzRating": 2655.0,
+      "bulletRating": 2655.0
     },
     {
       "fideId": 30920019,
@@ -884,7 +963,8 @@
       "age": 17,
       "classicalRating": 2641.0,
       "rapidRating": 2593.0,
-      "blitzRating": 2560.0
+      "blitzRating": 2560.0,
+      "bulletRating": 2560.0
     },
     {
       "fideId": 13302507,
@@ -895,7 +975,8 @@
       "age": 35,
       "classicalRating": 2641.0,
       "rapidRating": 2530.0,
-      "blitzRating": 2557.0
+      "blitzRating": 2557.0,
+      "bulletRating": 2557.0
     },
     {
       "fideId": 1512668,
@@ -906,7 +987,8 @@
       "age": 28,
       "classicalRating": 2640.2,
       "rapidRating": 2492.0,
-      "blitzRating": 2546.0
+      "blitzRating": 2546.0,
+      "bulletRating": 2546.0
     },
     {
       "fideId": 2805677,
@@ -917,7 +999,8 @@
       "age": 58,
       "classicalRating": 2640.0,
       "rapidRating": 2624.0,
-      "blitzRating": 2582.0
+      "blitzRating": 2582.0,
+      "bulletRating": 2582.0
     },
     {
       "fideId": 14101025,
@@ -928,7 +1011,8 @@
       "age": 51,
       "classicalRating": 2639.0,
       "rapidRating": 2617.0,
-      "blitzRating": 2629.0
+      "blitzRating": 2629.0,
+      "bulletRating": 2629.0
     },
     {
       "fideId": 4262875,
@@ -939,7 +1023,8 @@
       "age": 26,
       "classicalRating": 2639.0,
       "rapidRating": 2593.0,
-      "blitzRating": 2556.0
+      "blitzRating": 2556.0,
+      "bulletRating": 2556.0
     },
     {
       "fideId": 12909572,
@@ -950,7 +1035,8 @@
       "age": 27,
       "classicalRating": 2638.7,
       "rapidRating": 2552.9,
-      "blitzRating": 2611.7
+      "blitzRating": 2611.7,
+      "bulletRating": 2611.7
     },
     {
       "fideId": 30953499,
@@ -961,7 +1047,8 @@
       "age": 16,
       "classicalRating": 2636.6,
       "rapidRating": 2553.8,
-      "blitzRating": 2540.0
+      "blitzRating": 2540.0,
+      "bulletRating": 2540.0
     },
     {
       "fideId": 14187086,
@@ -972,7 +1059,8 @@
       "age": 17,
       "classicalRating": 2634.7,
       "rapidRating": 2497.2,
-      "blitzRating": 2544.0
+      "blitzRating": 2544.0,
+      "bulletRating": 2544.0
     },
     {
       "fideId": 1444948,
@@ -983,7 +1071,8 @@
       "age": 22,
       "classicalRating": 2634.3,
       "rapidRating": 2578.4,
-      "blitzRating": 2508.9
+      "blitzRating": 2508.9,
+      "bulletRating": 2508.9
     },
     {
       "fideId": 4107012,
@@ -994,7 +1083,8 @@
       "age": 29,
       "classicalRating": 2633.0,
       "rapidRating": 2605.0,
-      "blitzRating": 2605.0
+      "blitzRating": 2605.0,
+      "bulletRating": 2605.0
     },
     {
       "fideId": 13306677,
@@ -1005,7 +1095,8 @@
       "age": 25,
       "classicalRating": 2632.8,
       "rapidRating": 2558.0,
-      "blitzRating": 2595.0
+      "blitzRating": 2595.0,
+      "bulletRating": 2595.0
     },
     {
       "fideId": 13401653,
@@ -1016,7 +1107,8 @@
       "age": 38,
       "classicalRating": 2632.0,
       "rapidRating": 2629.9,
-      "blitzRating": 2658.6
+      "blitzRating": 2658.6,
+      "bulletRating": 2658.6
     },
     {
       "fideId": 358878,
@@ -1027,7 +1119,8 @@
       "age": 25,
       "classicalRating": 2629.5,
       "rapidRating": 2516.0,
-      "blitzRating": 2563.0
+      "blitzRating": 2563.0,
+      "bulletRating": 2563.0
     },
     {
       "fideId": 4135539,
@@ -1038,7 +1131,8 @@
       "age": 29,
       "classicalRating": 2628.5,
       "rapidRating": 2594.4,
-      "blitzRating": 2606.9
+      "blitzRating": 2606.9,
+      "bulletRating": 2606.9
     },
     {
       "fideId": 4126025,
@@ -1049,7 +1143,8 @@
       "age": 43,
       "classicalRating": 2628.0,
       "rapidRating": 2671.0,
-      "blitzRating": 2697.0
+      "blitzRating": 2697.0,
+      "bulletRating": 2697.0
     },
     {
       "fideId": 8608288,
@@ -1060,7 +1155,8 @@
       "age": 27,
       "classicalRating": 2628.0,
       "rapidRating": 2586.0,
-      "blitzRating": 2556.0
+      "blitzRating": 2556.0,
+      "bulletRating": 2556.0
     },
     {
       "fideId": 14204223,
@@ -1071,7 +1167,8 @@
       "age": 24,
       "classicalRating": 2627.0,
       "rapidRating": 2516.0,
-      "blitzRating": 2551.0
+      "blitzRating": 2551.0,
+      "bulletRating": 2551.0
     },
     {
       "fideId": 240990,
@@ -1082,7 +1179,8 @@
       "age": 21,
       "classicalRating": 2626.8,
       "rapidRating": 2624.6,
-      "blitzRating": 2603.4
+      "blitzRating": 2603.4,
+      "bulletRating": 2603.4
     },
     {
       "fideId": 4657101,
@@ -1093,7 +1191,8 @@
       "age": 29,
       "classicalRating": 2625.9,
       "rapidRating": 2568.7,
-      "blitzRating": 2620.0
+      "blitzRating": 2620.0,
+      "bulletRating": 2620.0
     },
     {
       "fideId": 14103320,
@@ -1104,7 +1203,8 @@
       "age": 43,
       "classicalRating": 2623.2,
       "rapidRating": 2666.0,
-      "blitzRating": 2625.0
+      "blitzRating": 2625.0,
+      "bulletRating": 2625.0
     },
     {
       "fideId": 8603332,
@@ -1115,7 +1215,8 @@
       "age": 31,
       "classicalRating": 2622.4,
       "rapidRating": 2583.0,
-      "blitzRating": 2693.0
+      "blitzRating": 2693.0,
+      "bulletRating": 2693.0
     },
     {
       "fideId": 4108116,
@@ -1126,7 +1227,8 @@
       "age": 30,
       "classicalRating": 2622.0,
       "rapidRating": 2587.0,
-      "blitzRating": 2513.0
+      "blitzRating": 2513.0,
+      "bulletRating": 2513.0
     },
     {
       "fideId": 34189030,
@@ -1137,7 +1239,8 @@
       "age": 20,
       "classicalRating": 2620.0,
       "rapidRating": 2544.0,
-      "blitzRating": 2499.0
+      "blitzRating": 2499.0,
+      "bulletRating": 2499.0
     },
     {
       "fideId": 409561,
@@ -1148,7 +1251,8 @@
       "age": 39,
       "classicalRating": 2619.1,
       "rapidRating": 2602.0,
-      "blitzRating": 2600.0
+      "blitzRating": 2600.0,
+      "bulletRating": 2600.0
     },
     {
       "fideId": 4675789,
@@ -1159,7 +1263,8 @@
       "age": 39,
       "classicalRating": 2619.0,
       "rapidRating": 2567.0,
-      "blitzRating": 2526.0
+      "blitzRating": 2526.0,
+      "bulletRating": 2526.0
     },
     {
       "fideId": 13302531,
@@ -1170,7 +1275,8 @@
       "age": 33,
       "classicalRating": 2618.3,
       "rapidRating": 2553.0,
-      "blitzRating": 2553.0
+      "blitzRating": 2553.0,
+      "bulletRating": 2553.0
     },
     {
       "fideId": 24107581,
@@ -1181,7 +1287,8 @@
       "age": 32,
       "classicalRating": 2618.1,
       "rapidRating": 2600.0,
-      "blitzRating": 2587.0
+      "blitzRating": 2587.0,
+      "bulletRating": 2587.0
     },
     {
       "fideId": 642908,
@@ -1192,7 +1299,8 @@
       "age": 31,
       "classicalRating": 2617.6,
       "rapidRating": 2637.0,
-      "blitzRating": 2653.0
+      "blitzRating": 2653.0,
+      "bulletRating": 2653.0
     },
     {
       "fideId": 9301348,
@@ -1203,7 +1311,8 @@
       "age": 32,
       "classicalRating": 2617.0,
       "rapidRating": 2601.0,
-      "blitzRating": 2608.0
+      "blitzRating": 2608.0,
+      "bulletRating": 2608.0
     },
     {
       "fideId": 4162722,
@@ -1214,7 +1323,8 @@
       "age": 41,
       "classicalRating": 2617.0,
       "rapidRating": 2623.0,
-      "blitzRating": 2487.0
+      "blitzRating": 2487.0,
+      "bulletRating": 2487.0
     },
     {
       "fideId": 14114038,
@@ -1225,7 +1335,8 @@
       "age": 35,
       "classicalRating": 2617.0,
       "rapidRating": 2643.0,
-      "blitzRating": 2633.0
+      "blitzRating": 2633.0,
+      "bulletRating": 2633.0
     },
     {
       "fideId": 5061245,
@@ -1236,7 +1347,8 @@
       "age": 26,
       "classicalRating": 2616.0,
       "rapidRating": 2531.0,
-      "blitzRating": 2554.0
+      "blitzRating": 2554.0,
+      "bulletRating": 2554.0
     },
     {
       "fideId": 14105730,
@@ -1247,7 +1359,8 @@
       "age": 41,
       "classicalRating": 2615.9,
       "rapidRating": 2622.0,
-      "blitzRating": 2647.0
+      "blitzRating": 2647.0,
+      "bulletRating": 2647.0
     },
     {
       "fideId": 404853,
@@ -1258,7 +1371,8 @@
       "age": 42,
       "classicalRating": 2615.4,
       "rapidRating": 2610.0,
-      "blitzRating": 2588.0
+      "blitzRating": 2588.0,
+      "bulletRating": 2588.0
     },
     {
       "fideId": 712779,
@@ -1269,7 +1383,8 @@
       "age": 27,
       "classicalRating": 2615.2,
       "rapidRating": 2586.0,
-      "blitzRating": 2564.0
+      "blitzRating": 2564.0,
+      "bulletRating": 2564.0
     },
     {
       "fideId": 8601429,
@@ -1280,7 +1395,8 @@
       "age": 39,
       "classicalRating": 2615.2,
       "rapidRating": 2615.0,
-      "blitzRating": 2641.0
+      "blitzRating": 2641.0,
+      "bulletRating": 2641.0
     },
     {
       "fideId": 10601457,
@@ -1291,7 +1407,8 @@
       "age": 38,
       "classicalRating": 2615.0,
       "rapidRating": 2582.0,
-      "blitzRating": 2520.0
+      "blitzRating": 2520.0,
+      "bulletRating": 2520.0
     },
     {
       "fideId": 14109182,
@@ -1302,7 +1419,8 @@
       "age": 40,
       "classicalRating": 2614.0,
       "rapidRating": 2681.0,
-      "blitzRating": 2587.0
+      "blitzRating": 2587.0,
+      "bulletRating": 2587.0
     },
     {
       "fideId": 1400355,
@@ -1313,7 +1431,8 @@
       "age": 53,
       "classicalRating": 2614.0,
       "rapidRating": 2669.0,
-      "blitzRating": 2546.0
+      "blitzRating": 2546.0,
+      "bulletRating": 2546.0
     },
     {
       "fideId": 13300881,
@@ -1324,7 +1443,8 @@
       "age": 43,
       "classicalRating": 2614.0,
       "rapidRating": 2622.0,
-      "blitzRating": 2574.0
+      "blitzRating": 2574.0,
+      "bulletRating": 2574.0
     },
     {
       "fideId": 3800024,
@@ -1335,7 +1455,8 @@
       "age": 59,
       "classicalRating": 2613.6,
       "rapidRating": 2561.0,
-      "blitzRating": 2606.0
+      "blitzRating": 2606.0,
+      "bulletRating": 2606.0
     },
     {
       "fideId": 1000268,
@@ -1346,7 +1467,8 @@
       "age": 54,
       "classicalRating": 2613.0,
       "rapidRating": 2555.0,
-      "blitzRating": 2556.0
+      "blitzRating": 2556.0,
+      "bulletRating": 2556.0
     },
     {
       "fideId": 2099438,
@@ -1357,7 +1479,8 @@
       "age": 22,
       "classicalRating": 2612.6,
       "rapidRating": 2569.0,
-      "blitzRating": 2555.0
+      "blitzRating": 2555.0,
+      "bulletRating": 2555.0
     },
     {
       "fideId": 14210703,
@@ -1368,7 +1491,8 @@
       "age": 20,
       "classicalRating": 2612.0,
       "rapidRating": 2492.0,
-      "blitzRating": 2596.0
+      "blitzRating": 2596.0,
+      "bulletRating": 2596.0
     },
     {
       "fideId": 309095,
@@ -1379,7 +1503,8 @@
       "age": 41,
       "classicalRating": 2611.0,
       "rapidRating": 2577.4,
-      "blitzRating": 2609.4
+      "blitzRating": 2609.4,
+      "bulletRating": 2609.4
     },
     {
       "fideId": 13402935,
@@ -1390,7 +1515,8 @@
       "age": 34,
       "classicalRating": 2611.0,
       "rapidRating": 2547.0,
-      "blitzRating": 2583.0
+      "blitzRating": 2583.0,
+      "bulletRating": 2583.0
     },
     {
       "fideId": 13402129,
@@ -1401,7 +1527,8 @@
       "age": 34,
       "classicalRating": 2610.0,
       "rapidRating": 2609.0,
-      "blitzRating": 2603.0
+      "blitzRating": 2603.0,
+      "bulletRating": 2603.0
     },
     {
       "fideId": 35042025,
@@ -1412,7 +1539,8 @@
       "age": 20,
       "classicalRating": 2609.7,
       "rapidRating": 2449.0,
-      "blitzRating": 2393.0
+      "blitzRating": 2393.0,
+      "bulletRating": 2393.0
     }
   ]
 }

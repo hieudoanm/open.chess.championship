@@ -12,12 +12,17 @@ pub struct Player {
     pub classical_rating: f64,
     pub rapid_rating: f64,
     pub blitz_rating: f64,
+    pub bullet_rating: f64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RankingMetadata {
     pub source: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spec_url: Option<String>,
     pub snapshot_date: String,
     pub player_count: usize,
 }

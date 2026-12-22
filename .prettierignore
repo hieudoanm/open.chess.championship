@@ -9,3 +9,4 @@ crates/chess-championship-wasm/pkg/
 crates/chess-championship-wasm/pkg-node/
 *.tsbuildinfo
 next-env.d.ts
+packages/data/apis/

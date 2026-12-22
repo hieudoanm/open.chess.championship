@@ -80,14 +80,12 @@ function SeasonControls<TSeason extends SimulationSeasonShape>({
   setSeed,
   randomize,
   season,
-  hubHref,
   exportPrefix
 }: {
   seed: string;
   setSeed: (seed: string) => void;
   randomize: () => void;
   season: TSeason;
-  hubHref: string;
   exportPrefix: string;
 }) {
   const [draft, setDraft] = useState(seed);
@@ -107,9 +105,6 @@ function SeasonControls<TSeason extends SimulationSeasonShape>({
   return (
     <section className="border-base-300 bg-base-100 rounded-3xl border p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Link href={hubHref} className="btn btn-ghost btn-sm">
-          Season hub
-        </Link>
         <label className="flex items-center gap-2 text-xs font-semibold">
           Seed
           <input
@@ -150,12 +145,10 @@ function SeasonControls<TSeason extends SimulationSeasonShape>({
 
 export function SimulationShell<TSeason extends SimulationSeasonShape>({
   useSeasonState,
-  hubHref,
   exportPrefix,
   children
 }: {
   useSeasonState: () => SimulationHookResult<TSeason>;
-  hubHref: string;
   exportPrefix: string;
   children: (context: SeasonContext<TSeason>) => ReactNode;
 }) {
@@ -178,7 +171,6 @@ export function SimulationShell<TSeason extends SimulationSeasonShape>({
         setSeed={state.setSeed}
         randomize={state.randomize}
         season={state.season}
-        hubHref={hubHref}
         exportPrefix={exportPrefix}
       />
       {state.error && <p className="text-error text-sm">{state.error}</p>}
@@ -195,7 +187,6 @@ export function SeasonShell({
   return (
     <SimulationShell
       useSeasonState={useSeason}
-      hubHref="/simulation/fide"
       exportPrefix="fide-chess-season"
     >
       {children}
@@ -211,7 +202,6 @@ export function ChesscomSeasonShell({
   return (
     <SimulationShell
       useSeasonState={useChesscomSeason}
-      hubHref="/simulation/chess.com"
       exportPrefix="chesscom-season"
     >
       {children}
@@ -323,7 +313,7 @@ export function StandingsTable({
   standings: Standing[];
   placements?: EventPlacement[];
   playersById: Map<number, Player>;
-  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
+  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating' | 'bulletRating';
   showFidePoints?: boolean;
   pointsLabel?: string;
   showStreaks?: boolean;
@@ -554,7 +544,7 @@ export function EventCard({
       <div className="flex items-center justify-between gap-4">
         <div>
           <h3 className="font-black">{title}</h3>
-          <p className="mt-1 text-sm">{text}</p>
+          <p className="mt-1 text-sm whitespace-pre-line">{text}</p>
         </div>
         <PiArrowRight
           className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1"

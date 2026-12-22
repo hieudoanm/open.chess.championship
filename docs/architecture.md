@@ -18,8 +18,8 @@ open.chess.championship/
 
 Framework-free Rust library containing all competition logic: player data,
 Swiss/knockout/arena simulation, achievement points, venues, host bidding and
-season assembly. It embeds the top-128 player data at build time and has no
-dependency on wasm, Node or the DOM.
+season assembly. It embeds separate 128-player FIDE and chess.com snapshots at
+build time and has no dependency on wasm, Node or the DOM.
 
 ### `chess-championship-wasm`
 
@@ -38,10 +38,11 @@ no competition logic. Seed persistence and JSON export live here.
 
 ### `packages/data`
 
-Python + uv project (`sync_players.py`, stdlib only) that reproduces the
-top-128 player JSON from a frozen Wayback Machine capture of the 2700chess.com
-ratings endpoint. Outputs feed `crates/chess-championship-core/data/` and
-`packages/landing/src/data/` — see [Data](data.md).
+Python + uv project that reproduces the FIDE player JSON from a frozen Wayback
+Machine capture of the 2700chess.com ratings endpoint and the chess.com player
+JSON from the Published Data API OpenAPI contract. Outputs feed
+`crates/chess-championship-core/data/` and `packages/landing/src/data/` — see
+[Data](data.md).
 
 ## Determinism
 

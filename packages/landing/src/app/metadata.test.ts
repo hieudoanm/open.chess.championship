@@ -9,8 +9,7 @@ import {
   BASE_PATH,
   createPageMetadata,
   GITHUB_URL,
-  LLMS_FULL_TXT_URL,
-  LLMS_TXT_URL,
+  markdownUrl,
   OG_IMAGE_URL,
   SITE_NAME,
   SITE_URL
@@ -47,15 +46,17 @@ describe('metadata routes and SEO constants', () => {
   it('allows crawling and points robots at the sitemap', () => {
     expect(robots()).toEqual({
       rules: { userAgent: '*', allow: '/' },
-      sitemap: `${SITE_URL}/sitemap.xml`,
-      host: 'https://hieudoanm.github.io'
+      sitemap: `${SITE_URL}/sitemap.xml`
     });
   });
 
   it('includes both circuits and all canonical event routes in the sitemap', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
-    expect(urls).toHaveLength(14);
+    expect(urls).toHaveLength(17);
+    expect(urls).toContain(absoluteUrl('/blog'));
+    expect(urls).toContain(absoluteUrl('/blog/fide'));
+    expect(urls).toContain(absoluteUrl('/blog/chess.com'));
     expect(urls).toContain(absoluteUrl('/simulation/fide/championship'));
     expect(urls).toContain(absoluteUrl('/simulation/chess.com/speed-chess'));
     expect(entries[0]).toMatchObject({
@@ -85,8 +86,7 @@ describe('metadata routes and SEO constants', () => {
     });
     expect(result.keywords).toContain('Chess World Cup');
     expect(result.alternates?.types).toMatchObject({
-      'text/plain': [{ url: LLMS_TXT_URL }],
-      'text/markdown': [{ url: LLMS_FULL_TXT_URL }]
+      'text/markdown': [{ url: markdownUrl('/simulation/fide/world-cup') }]
     });
   });
 
@@ -110,9 +110,47 @@ describe('metadata routes and SEO constants', () => {
     const llms = readFileSync('public/llms.txt', 'utf8');
     const llmsFull = readFileSync('public/llms-full.txt', 'utf8');
     expect(llms).toContain('# Open Chess Championship');
-    expect(llms).toContain(absoluteUrl('/simulation/fide/world-cup'));
+    expect(llms).toContain(
+      'Base URL: https://hieudoanm.github.io/open.chess.championship/'
+    );
+    expect(llms).toContain('simulation/fide/world-cup/index.md');
     expect(llmsFull).toContain('## Deterministic technical design');
     expect(llmsFull).toContain('1,000/800/600/400/200/100');
+  });
+
+  it('ships a markdown representation for every public page', () => {
+    const routes = [
+      '/',
+      '/simulation/',
+      '/simulation/fide/',
+      '/simulation/fide/rapid-blitz/',
+      '/simulation/fide/grand-swiss/',
+      '/simulation/fide/world-cup/',
+      '/simulation/fide/chess960-grand-swiss/',
+      '/simulation/fide/championship/',
+      '/simulation/chess.com/',
+      '/simulation/chess.com/bullet-brawl/',
+      '/simulation/chess.com/titled-tuesday/',
+      '/simulation/chess.com/esports-world-cup/',
+      '/simulation/chess.com/open-rapid/',
+      '/simulation/chess.com/speed-chess/'
+    ];
+    for (const route of routes) {
+      const markdown = readFileSync(`public${route}index.md`, 'utf8');
+      expect(markdown).toContain(
+        `Canonical HTML page: <${absoluteUrl(route)}>`
+      );
+      expect(markdown).toContain('## Shared technical facts');
+    }
+
+    const blogIndex = readFileSync('public/blog/index.md', 'utf8');
+    expect(blogIndex).toContain('# Open Chess Championship Blog');
+    expect(blogIndex).toContain('chess.com/index.md');
+    for (const slug of ['fide', 'chess.com']) {
+      const article = readFileSync(`public/blog/${slug}/index.md`, 'utf8');
+      expect(article).toContain('# Inside the');
+      expect(article.length).toBeGreaterThan(10_000);
+    }
   });
 
   it('exposes the canonical repository URL', () => {

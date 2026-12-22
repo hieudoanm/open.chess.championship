@@ -21,7 +21,7 @@ import {
 export const metadata = createPageMetadata({
   title: 'Open Chess Championship Simulator',
   description:
-    'Explore deterministic parallel FIDE and chess.com championship seasons for the current top 128 chess players.',
+    'Explore deterministic parallel FIDE and chess.com championship seasons with circuit-specific 128-player fields.',
   path: '/',
   keywords: ['top chess players', 'chess points race']
 });
@@ -73,7 +73,7 @@ const calendar = [
     format: 'Single elimination · two-game matches · full tie-break ladder',
     points: 'Full value through round of 32',
     venue: 'Chennai',
-    clock: '90+30 classical · rapid/blitz/armageddon tie-breaks',
+    clock: '90/40 + 30 + 30s/move · rapid/blitz/armageddon tie-breaks',
     href: '/simulation/fide/world-cup'
   },
   {
@@ -134,8 +134,8 @@ const chesscomCalendar = [
 const principles = [
   {
     icon: PiRanking,
-    title: '128 real elite players',
-    text: 'The field is built from the current top 128 players in the 2700chess.com live ratings capture, including classical, rapid and blitz ratings.'
+    title: 'Two real 128-player fields',
+    text: 'The FIDE circuit uses the archived 2700chess.com top 128. The chess.com circuit uses a speed-chess field synchronized from chess.com leaderboards and player statistics.'
   },
   {
     icon: PiDiceFive,
@@ -166,9 +166,9 @@ const faqItems = [
       'Deterministic seeds make every universe reproducible. Keeping the same seed replays the same season exactly, while changing it creates a complete alternate universe.'
   },
   {
-    question: 'Where does the player list come from?',
+    question: 'Where do the player lists come from?',
     answer:
-      'The embedded roster contains the top 128 players from an archived 2700chess.com live-ratings snapshot dated 22 December 2026.'
+      'The circuits use separate embedded rosters: the archived 2700chess.com top 128 for FIDE events, and a chess.com Published Data API leaderboard/statistics field for online speed events.'
   },
   {
     question: 'How are championship race points awarded?',
@@ -238,7 +238,7 @@ export default function HomePage() {
           <div className="bg-primary text-primary-content rounded-2xl p-5">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm opacity-80">World number one</p>
+                <p className="text-sm opacity-80">FIDE world number one</p>
                 <p className="mt-1 text-3xl font-black">
                   {displayName(topPlayers[0].name)}
                 </p>

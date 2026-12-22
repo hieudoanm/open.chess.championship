@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import BackButton from '@/components/BackButton';
+import chesscomMetadata from '@/data/chesscom_metadata.json';
 import rankingMetadata from '@/data/metadata.json';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -8,6 +10,7 @@ import {
   AUTHOR_URL,
   BASE_PATH,
   GITHUB_URL,
+  LLMS_TXT_URL,
   machineReadableAlternates,
   OG_IMAGE_URL,
   serializeJsonLd,
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
       'en-US': absoluteUrl('/'),
       'x-default': absoluteUrl('/')
     },
-    types: machineReadableAlternates()
+    types: machineReadableAlternates('/')
   },
   openGraph: {
     siteName: SITE_NAME,
@@ -120,7 +123,7 @@ const structuredData = {
       featureList: [
         'Deterministic FIDE season simulation',
         'Deterministic chess.com season simulation',
-        '128 current top chess players',
+        'Separate 128-player FIDE and chess.com fields',
         'Swiss, arena, knockout, and round-robin tournament formats',
         'Static browser-based Rust WebAssembly engine'
       ],
@@ -156,6 +159,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/simulation" className="btn btn-ghost btn-sm">
                 Simulator
               </Link>
+              <Link href="/blog" className="btn btn-ghost btn-sm">
+                Blog
+              </Link>
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -169,6 +175,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </nav>
         </header>
+        <BackButton />
+        <link rel="describedby" href={LLMS_TXT_URL} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
@@ -178,8 +186,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>{SITE_NAME} — deterministic chess season simulations.</p>
             <p>
-              Ratings snapshot: 2700chess.com live ratings,{' '}
-              {rankingMetadata.snapshotDate}.
+              FIDE ratings: archived 2700chess.com,{' '}
+              {rankingMetadata.snapshotDate} · chess.com field: Published Data
+              API, {chesscomMetadata.snapshotDate}.
             </p>
           </div>
         </footer>

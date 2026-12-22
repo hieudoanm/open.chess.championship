@@ -62,6 +62,14 @@ describe('chess championship WASM adapter', () => {
     const second = simulateChesscomSeason('adapter-chesscom-test');
     expect(first).toEqual(second);
 
+    expect(first.metadata).toMatchObject({
+      source: 'Chess.com Published Data API leaderboards and player stats',
+      sourceUrl: 'https://api.chess.com/pub/leaderboards',
+      specUrl: 'https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml',
+      playerCount: 128
+    });
+    expect(first.players).toHaveLength(128);
+    expect(first.players.every((player) => player.bulletRating > 0)).toBe(true);
     expect(first.bulletBrawl.rounds.length).toBeGreaterThanOrEqual(55);
     expect(first.bulletBrawl.rounds.length).toBeLessThanOrEqual(60);
     expect(

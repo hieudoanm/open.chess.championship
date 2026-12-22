@@ -11,7 +11,7 @@ export default function ChesscomStandingsEventApp({
 }: {
   eventKey: 'bulletBrawl' | 'titledTuesday' | 'openRapid';
   eyebrow: string;
-  ratingKey: 'rapidRating' | 'blitzRating';
+  ratingKey: 'rapidRating' | 'blitzRating' | 'bulletRating';
   showStreaks?: boolean;
 }) {
   return (

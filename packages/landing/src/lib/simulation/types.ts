@@ -12,10 +12,13 @@ export interface Player {
   classicalRating: number;
   rapidRating: number;
   blitzRating: number;
+  bulletRating: number;
 }
 
 export interface RankingMetadata {
   source: string;
+  sourceUrl?: string;
+  specUrl?: string;
   snapshotDate: string;
   playerCount: number;
 }

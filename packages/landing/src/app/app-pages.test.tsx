@@ -2,6 +2,11 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { initializeTestWasm } from '@/test/wasm';
+import BlogPage from './blog/page';
+import PostPage, {
+  generateMetadata as generatePostMetadata,
+  generateStaticParams as generatePostStaticParams
+} from './blog/[slug]/page';
 import HomePage from './page';
 import RootLayout from './layout';
 import SimulationIndexPage from './simulation/page';
@@ -52,6 +57,36 @@ describe('application routes', () => {
     expect(html).toContain('Route content');
     expect(html).toContain('Open Chess Championship');
     expect(html).toContain('Simulator');
+  });
+
+  it('renders the blog index and detailed blog posts', async () => {
+    render(<BlogPage />);
+    expect(screen.getByRole('heading', { name: 'Blog' })).toBeTruthy();
+    expect(
+      screen.getByRole('link', {
+        name: 'Inside the FIDE season simulation'
+      })
+    ).toBeTruthy();
+    cleanup();
+
+    const params = Promise.resolve({ slug: 'chess.com' });
+    render(await PostPage({ params }));
+    expect(
+      screen.getByRole('heading', {
+        name: 'Inside the chess.com season simulation'
+      })
+    ).toBeTruthy();
+    expect(screen.getAllByText(/Bullet Brawl/).length).toBeGreaterThan(0);
+
+    expect(generatePostStaticParams()).toEqual([
+      { slug: 'fide' },
+      { slug: 'chess.com' }
+    ]);
+    const metadata = await generatePostMetadata({ params });
+    expect(metadata.alternates?.canonical).toBe(
+      'https://hieudoanm.github.io/open.chess.championship/blog/chess.com/'
+    );
+    expect(metadata.openGraph).toMatchObject({ type: 'article' });
   });
 
   it('renders the circuit selector', () => {

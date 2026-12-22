@@ -40,7 +40,7 @@ export function StandingsGamesRounds({
 }: {
   event: StandingsEvent;
   playersById: Map<number, Player>;
-  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
+  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating' | 'bulletRating';
   showFidePoints: boolean;
   pointsLabel?: string;
   showStreaks?: boolean;
@@ -99,7 +99,7 @@ export function StandingsEventView({
 }: {
   event: StandingsEvent;
   playersById: Map<number, Player>;
-  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
+  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating' | 'bulletRating';
   eyebrow: string;
   showFidePoints: boolean;
   pointsLabel?: string;
@@ -143,7 +143,7 @@ export default function StandingsEventApp({
 }: {
   eventKey: 'grandSwiss' | 'chess960GrandSwiss' | 'championship';
   eyebrow: string;
-  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
+  ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating' | 'bulletRating';
   showFidePoints?: boolean;
 }) {
   return (

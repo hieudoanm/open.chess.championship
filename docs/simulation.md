@@ -1,7 +1,9 @@
 # Simulation
 
-Two independent circuits run in parallel each season. Both use the same top
-128 players, the same achievement ladder, and separate season races.
+Two independent circuits run in parallel each season. They use
+circuit-specific 128-player fields, the same achievement ladder, and separate
+season races: the FIDE circuit uses the archived 2700chess.com roster, while
+the chess.com circuit uses a Published Data API speed-chess roster.
 
 ## Achievement points
 
@@ -31,7 +33,7 @@ four chess.com majors score at **full** value.
 
 ## Determinism
 
-- Exactly 128 players participate.
+- Exactly 128 players participate in each circuit.
 - Game randomness and pairings derive only from the user seed plus stable
   event/game IDs.
 - No wall-clock time, system entropy, or unordered iteration may affect

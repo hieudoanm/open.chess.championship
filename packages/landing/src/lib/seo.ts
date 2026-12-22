@@ -12,7 +12,6 @@ export const GITHUB_URL =
 export const AUTHOR_URL = 'https://hieudoanm.github.io';
 export const OG_IMAGE_URL = `${SITE_URL}/og.png`;
 export const LLMS_TXT_URL = `${SITE_URL}/llms.txt`;
-export const LLMS_FULL_TXT_URL = `${SITE_URL}/llms-full.txt`;
 
 export const SITE_KEYWORDS = [
   'chess simulator',
@@ -36,15 +35,20 @@ export function absoluteUrl(path = '/') {
   return `${SITE_URL}${canonicalPath}`;
 }
 
+export function markdownUrl(path = '/') {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const directoryPath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+  return `${SITE_URL}${directoryPath}index.md`;
+}
+
 export function serializeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function machineReadableAlternates() {
+export function machineReadableAlternates(path = '/') {
   return {
-    'text/plain': [{ title: `${SITE_NAME} LLM index`, url: LLMS_TXT_URL }],
     'text/markdown': [
-      { title: `${SITE_NAME} LLM notes`, url: LLMS_FULL_TXT_URL }
+      { title: `${SITE_NAME} Markdown page`, url: markdownUrl(path) }
     ]
   };
 }
@@ -53,12 +57,14 @@ export function createPageMetadata({
   title,
   description,
   path,
-  keywords = []
+  keywords = [],
+  openGraphType = 'website'
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
+  openGraphType?: 'website' | 'article';
 }): Metadata {
   const url = absoluteUrl(path);
   const socialTitle = title.includes(SITE_NAME)
@@ -70,11 +76,11 @@ export function createPageMetadata({
     keywords: [...SITE_KEYWORDS, ...keywords],
     alternates: {
       canonical: url,
-      types: machineReadableAlternates()
+      types: machineReadableAlternates(path)
     },
     openGraph: {
       siteName: SITE_NAME,
-      type: 'website',
+      type: openGraphType,
       locale: 'en_US',
       title: socialTitle,
       description,

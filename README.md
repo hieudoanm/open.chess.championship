@@ -5,7 +5,7 @@ A deterministic chess-season simulator that imagines chess with two parallel ten
 1. an over-the-board **FIDE circuit** with four fixed-venue majors and a championship final awarded by host bidding;
 2. an online **chess.com circuit** with four speed majors and a seeded Speed Chess Championship.
 
-Both circuits use the current top 128 players from the archived 2700chess.com live-ratings endpoint, the same achievement ladder — 1,000/800/600/400/200/100 points for champion through top 32 — and independent season races.
+The FIDE circuit uses the top 128 players from the archived 2700chess.com live-ratings endpoint. The chess.com circuit uses a separate 128-player speed-chess field synchronized from the chess.com Published Data API through the vendored OpenAPI contract. Both circuits use the same achievement ladder — 1,000/800/600/400/200/100 points for champion through top 32 — and independent season races.
 
 ## FIDE circuit
 
@@ -28,6 +28,8 @@ Competition logic lives in a framework-free Rust core and runs locally in the br
 ## Routes
 
 - `/` — concept and rules explanation
+- `/blog` — detailed written guides to both circuits
+- `/blog/{fide,chess.com}` — long-form simulation explanations
 - `/simulation` — FIDE/chess.com circuit selector
 - `/simulation/fide` — FIDE season race
 - `/simulation/fide/{rapid-blitz,grand-swiss,world-cup,chess960-grand-swiss,championship}` — FIDE events
@@ -58,7 +60,7 @@ pnpm test:e2e
 pnpm build
 ```
 
-Refresh the embedded ratings snapshot with:
+Refresh both embedded player snapshots with:
 
 ```bash
 pnpm players:sync
@@ -73,4 +75,4 @@ pnpm build
 pnpm e2e:screenshots
 ```
 
-The landing package includes canonical per-route metadata, Open Graph/Twitter cards, JSON-LD structured data, a PWA manifest, `robots.txt`, `sitemap.xml`, and `llms.txt`/`llms-full.txt` resources for generative engines. See `packages/landing/README.md` for package-specific formatting, testing, screenshot, and SEO notes.
+The landing package includes a Markdown-backed blog with detailed FIDE and chess.com circuit guides. It also includes canonical per-route metadata, Open Graph/Twitter cards, JSON-LD structured data, a PWA manifest, `robots.txt`, `sitemap.xml`, per-page Markdown representations, and llms.txt v2.1 `llms.txt`/`llms-full.txt` resources for generative engines. See `packages/landing/README.md` for package-specific formatting, testing, screenshot, and SEO notes.

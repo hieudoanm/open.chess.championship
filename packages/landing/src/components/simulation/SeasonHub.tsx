@@ -143,12 +143,12 @@ function SeasonHubView({
         <EventCard
           href="/simulation/fide/rapid-blitz"
           title="Rapid & Blitz"
-          text={`Moscow · ${championName(season, playersById, season.rapidBlitz.rapid.championPlayerId)} / ${championName(season, playersById, season.rapidBlitz.blitzKnockout.championPlayerId)}`}
+          text={`Venue: Moscow\nChampions: ${championName(season, playersById, season.rapidBlitz.rapid.championPlayerId)} / ${championName(season, playersById, season.rapidBlitz.blitzKnockout.championPlayerId)}`}
         />
         <EventCard
           href="/simulation/fide/grand-swiss"
           title="Grand Swiss"
-          text={`St. Louis · ${championName(
+          text={`Venue: St. Louis\nChampion: ${championName(
             season,
             playersById,
             season.grandSwiss.championPlayerId
@@ -157,7 +157,7 @@ function SeasonHubView({
         <EventCard
           href="/simulation/fide/world-cup"
           title="World Cup"
-          text={`Chennai · ${championName(
+          text={`Venue: Chennai\nChampion: ${championName(
             season,
             playersById,
             season.worldCup.championPlayerId
@@ -166,7 +166,7 @@ function SeasonHubView({
         <EventCard
           href="/simulation/fide/chess960-grand-swiss"
           title="Chess960 Grand Swiss"
-          text={`London · ${championName(
+          text={`Venue: London\nChampion: ${championName(
             season,
             playersById,
             season.chess960GrandSwiss.championPlayerId
@@ -175,7 +175,7 @@ function SeasonHubView({
         <EventCard
           href="/simulation/fide/championship"
           title="Championship"
-          text={`${season.championshipHostCity} · ${championName(
+          text={`Venue: ${season.championshipHostCity}\nChampion: ${championName(
             season,
             playersById,
             season.championship.championPlayerId

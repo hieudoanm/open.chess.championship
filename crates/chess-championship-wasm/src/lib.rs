@@ -58,6 +58,19 @@ mod tests {
         assert_eq!(chesscom_first, chesscom_second);
         let chesscom: serde_json::Value = serde_json::from_str(&chesscom_first).unwrap();
         assert_eq!(
+            chesscom["metadata"]["source"],
+            "Chess.com Published Data API leaderboards and player stats"
+        );
+        assert_eq!(
+            chesscom["metadata"]["specUrl"],
+            "https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml"
+        );
+        assert!(chesscom["players"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|player| player["bulletRating"].as_f64().unwrap() > 0.0));
+        assert_eq!(
             chesscom["esportsWorldCup"]["playerIds"]
                 .as_array()
                 .unwrap()

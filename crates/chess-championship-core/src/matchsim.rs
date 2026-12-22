@@ -5,7 +5,8 @@ pub fn rating_for(player: &Player, time_control: TimeControl) -> f64 {
     match time_control {
         TimeControl::Classical => player.classical_rating,
         TimeControl::Rapid => player.rapid_rating,
-        TimeControl::Blitz | TimeControl::Bullet | TimeControl::Armageddon => player.blitz_rating,
+        TimeControl::Blitz => player.blitz_rating,
+        TimeControl::Bullet | TimeControl::Armageddon => player.bullet_rating,
     }
 }
 

@@ -770,7 +770,7 @@ pub fn simulate_arena_event(players: &[Player], seed: &str, config: SwissConfig)
             players
                 .iter()
                 .find(|player| player.fide_id == player_id)
-                .map(|player| player.blitz_rating)
+                .map(|player| player.bullet_rating)
                 .unwrap_or(0.0)
         };
         b.points

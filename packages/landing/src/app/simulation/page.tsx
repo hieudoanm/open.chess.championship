@@ -61,9 +61,9 @@ export default function SimulationIndexPage() {
           Choose a championship circuit
         </h1>
         <p className="mt-3 max-w-3xl text-sm opacity-85 sm:text-base">
-          Both simulations use the same 128-player field and deterministic Rust
-          engine, but they award separate race points and crown separate
-          champions.
+          Both simulations use circuit-specific 128-player fields and the same
+          deterministic Rust engine, but they award separate race points and
+          crown separate champions.
         </p>
       </section>
 

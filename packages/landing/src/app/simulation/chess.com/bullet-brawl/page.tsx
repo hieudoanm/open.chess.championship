@@ -14,7 +14,7 @@ export default function BulletBrawlPage() {
     <ChesscomStandingsEventApp
       eventKey="bulletBrawl"
       eyebrow="January · full-value speed major"
-      ratingKey="blitzRating"
+      ratingKey="bulletRating"
       showStreaks
     />
   );

@@ -1,5 +1,5 @@
 use chess_championship_core::chesscom::simulate_chesscom_season;
-use chess_championship_core::data::{metadata, players};
+use chess_championship_core::data::{chesscom_metadata, chesscom_players, metadata, players};
 use chess_championship_core::matchsim::simulate_game;
 use chess_championship_core::season::simulate_season;
 use chess_championship_core::types::{SwissEvent, TimeControl};
@@ -52,6 +52,32 @@ fn embedded_players_are_current_top_128() {
     let metadata = metadata();
     assert_eq!(metadata.snapshot_date, "2026-12-22");
     assert_eq!(metadata.player_count, 128);
+}
+
+#[test]
+fn embedded_chesscom_players_are_a_complete_api_field() {
+    let players = chesscom_players();
+    assert_eq!(players.len(), 128);
+    assert_eq!(
+        players
+            .iter()
+            .map(|player| player.fide_id)
+            .collect::<HashSet<_>>()
+            .len(),
+        128
+    );
+    assert!(players.iter().all(|player| player.blitz_rating > 0.0));
+    assert!(players.iter().all(|player| player.bullet_rating > 0.0));
+    let metadata = chesscom_metadata();
+    assert_eq!(metadata.player_count, 128);
+    assert_eq!(
+        metadata.source,
+        "Chess.com Published Data API leaderboards and player stats"
+    );
+    assert_eq!(
+        metadata.spec_url.as_deref(),
+        Some("https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml")
+    );
 }
 
 #[test]

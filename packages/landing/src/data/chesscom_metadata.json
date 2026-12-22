@@ -1,0 +1,7 @@
+{
+  "source": "Chess.com Published Data API leaderboards and player stats",
+  "sourceUrl": "https://api.chess.com/pub/leaderboards",
+  "specUrl": "https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml",
+  "snapshotDate": "2026-12-22",
+  "playerCount": 128
+}

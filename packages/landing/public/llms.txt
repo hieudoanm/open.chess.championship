@@ -1,38 +1,47 @@
 # Open Chess Championship
 
-> Open Chess Championship is a deterministic browser-based chess season simulator for the current top 128 players. It models two parallel circuits inspired by tennis: a FIDE over-the-board season and a chess.com online speed-chess season. Competition logic is implemented in Rust, compiled to WebAssembly, and executed locally in the browser.
+> Open Chess Championship is a deterministic browser-based chess season simulator with separate 128-player FIDE and chess.com fields. It models two parallel circuits inspired by tennis: a FIDE over-the-board season and a chess.com online speed-chess season. Competition logic is implemented in Rust, compiled to WebAssembly, and executed locally in the browser.
 
-The simulator is free, static, open source, and reproducible. The same seed always produces the same season. Ratings are a snapshot of the 2700chess.com live-ratings endpoint dated 2026-12-22.
+Base URL: https://hieudoanm.github.io/open.chess.championship/
+
+The simulator is free, static, open source, and reproducible. The same seed always produces the same season. The FIDE ratings are a snapshot of the 2700chess.com live-ratings endpoint dated 2026-12-22; the chess.com field is synchronized from Published Data API leaderboards and player statistics. Links below prefer Markdown representations so agents can fetch concise content without interpreting the interactive application shell.
 
 ## Primary pages
 
-- [Open Chess Championship](https://hieudoanm.github.io/open.chess.championship/): concept, calendars, scoring, venues, player roster, and frequently asked questions.
-- [Circuit selector](https://hieudoanm.github.io/open.chess.championship/simulation/): choose the FIDE or chess.com championship circuit.
-- [FIDE season](https://hieudoanm.github.io/open.chess.championship/simulation/fide/): complete over-the-board points race and championship tournament.
-- [chess.com season](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/): complete online speed-chess points race and Speed Chess Championship.
+- [Open Chess Championship](index.md): concept, calendars, scoring, venues, player rosters, and frequently asked questions.
+- [Circuit selector](simulation/index.md): choose the FIDE or chess.com championship circuit.
+- [FIDE season](simulation/fide/index.md): complete over-the-board points race and championship tournament.
+- [chess.com season](simulation/chess.com/index.md): complete online speed-chess points race and Speed Chess Championship.
 
 ## FIDE circuit
 
-- [World Rapid & Blitz](https://hieudoanm.github.io/open.chess.championship/simulation/fide/rapid-blitz/): February half-value major in Moscow; 13-round rapid Swiss and 19-round blitz Swiss plus a top-four knockout.
-- [Grand Swiss](https://hieudoanm.github.io/open.chess.championship/simulation/fide/grand-swiss/): April full-value 11-round classical Swiss in St. Louis.
-- [World Cup](https://hieudoanm.github.io/open.chess.championship/simulation/fide/world-cup/): June full-value 128-player knockout in Chennai with rapid, blitz, and armageddon tie-breaks.
-- [Chess960 Grand Swiss](https://hieudoanm.github.io/open.chess.championship/simulation/fide/chess960-grand-swiss/): August full-value 11-round Chess960 Swiss in London.
-- [World Championship Tournament](https://hieudoanm.github.io/open.chess.championship/simulation/fide/championship/): October double round-robin for the top eight in the points race, hosted by deterministic bidding.
+- [World Rapid & Blitz](simulation/fide/rapid-blitz/index.md): February half-value major in Moscow; 13-round rapid Swiss and 19-round blitz Swiss plus a top-four knockout.
+- [Grand Swiss](simulation/fide/grand-swiss/index.md): April full-value 11-round classical Swiss in St. Louis.
+- [World Cup](simulation/fide/world-cup/index.md): June full-value 128-player knockout in Chennai with rapid, blitz, and armageddon tie-breaks.
+- [Chess960 Grand Swiss](simulation/fide/chess960-grand-swiss/index.md): August full-value 11-round Chess960 Swiss in London.
+- [World Championship Tournament](simulation/fide/championship/index.md): October double round-robin for the top eight in the points race, hosted by deterministic bidding.
 
 ## chess.com circuit
 
-- [Bullet Brawl Grand Slam](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/bullet-brawl/): January two-hour 1+0 arena with score-based results and win-streak bonuses.
-- [Titled Tuesday Grand Slam](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/titled-tuesday/): April 11-round 3+0 Swiss.
-- [Esports World Cup](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/esports-world-cup/): July top-16 10+0 event with GSL-style groups and playoffs.
-- [Open Rapid Grand Slam](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/open-rapid/): October nine-round 10+0 Swiss.
-- [Speed Chess Championship](https://hieudoanm.github.io/open.chess.championship/simulation/chess.com/speed-chess/): seeded top-eight knockout with 2 games at 10+0, 4 games at 3+0, and 8 games at 1+0.
+- [Bullet Brawl Grand Slam](simulation/chess.com/bullet-brawl/index.md): January two-hour 1+0 arena with score-based results and win-streak bonuses.
+- [Titled Tuesday Grand Slam](simulation/chess.com/titled-tuesday/index.md): April 11-round 3+0 Swiss.
+- [Esports World Cup](simulation/chess.com/esports-world-cup/index.md): July top-16 10+0 event with GSL-style groups and playoffs.
+- [Open Rapid Grand Slam](simulation/chess.com/open-rapid/index.md): October nine-round 10+0 Swiss.
+- [Speed Chess Championship](simulation/chess.com/speed-chess/index.md): seeded top-eight knockout with 2 games at 10+0, 4 games at 3+0, and 8 games at 1+0.
+
+## Blog guides
+
+- [Blog index](blog/index.md): detailed guides to both simulated circuits.
+- [Inside the FIDE season simulation](blog/fide/index.md): complete over-the-board formats, scoring, time controls, host bidding, and deterministic engine design.
+- [Inside the chess.com season simulation](blog/chess.com/index.md): complete online speed-chess formats, arena scoring, qualification, playoffs, and match segments.
 
 ## Machine-readable resources
 
-- [Detailed LLM notes](https://hieudoanm.github.io/open.chess.championship/llms-full.txt): exact formats, scoring ladder, technical architecture, and provenance.
-- [Sitemap](https://hieudoanm.github.io/open.chess.championship/sitemap.xml): canonical public routes.
+- [Detailed LLM notes](llms-full.txt): exact formats, scoring ladder, technical architecture, and provenance.
+- [Sitemap](sitemap.xml): canonical public HTML routes.
 - [Source repository](https://github.com/hieudoanm/open.chess.championship): Rust engine, WebAssembly bindings, landing application, tests, and documentation.
 
 ## Optional
 
-- [2700chess.com](https://2700chess.com/): external live-ratings source represented by the archived snapshot; the simulator itself uses only its embedded snapshot.
+- [2700chess.com](https://2700chess.com/): external live-ratings source represented by the archived FIDE snapshot; the simulator itself uses only its embedded snapshot.
+- [chess.com OpenAPI contract](https://hieudoanm.github.io/api/apis/yaml/api.chess.com.yaml): machine-readable contract used by the chess.com player-data pipeline.

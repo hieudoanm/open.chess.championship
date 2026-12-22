@@ -2,7 +2,7 @@
 
 Next.js 16 static-export application for the parallel FIDE and chess.com championship simulators. Keep `output: 'export'` and the production `/open.chess.championship` base path. Validate with `pnpm --filter @open.chess.championship/landing typecheck`, `lint`, `test`, `test:coverage`, `test:e2e`, and `build` after changes.
 
-Package-local Prettier configuration is `.prettierrc.json`; use `format`/`format:check`. SEO helpers live in `src/lib/seo.ts`; keep canonical URLs, Open Graph/Twitter metadata, JSON-LD, `public/llms.txt`, and `public/llms-full.txt` synchronized when routes or competition facts change. Brand rasters in `public/` come from the repository-level `assets/sync-assets.sh` pipeline.
+Package-local Prettier configuration is `.prettierrc.json`; use `format`/`format:check`. SEO helpers live in `src/lib/seo.ts`; keep canonical URLs, Open Graph/Twitter metadata, JSON-LD, per-route `public/**/index.md` files (blog copies are synchronized by `scripts/sync-blog.mjs`), `public/llms.txt`, and `public/llms-full.txt` synchronized when routes or competition facts change. Brand rasters in `public/` come from the repository-level `assets/sync-assets.sh` pipeline.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

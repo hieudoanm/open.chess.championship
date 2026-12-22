@@ -97,6 +97,7 @@ def normalize(item: dict[str, Any], rank: int) -> dict[str, Any]:
         "classicalRating": classical,
         "rapidRating": rapid,
         "blitzRating": blitz,
+        "bulletRating": blitz,
     }
 
 

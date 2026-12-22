@@ -26,7 +26,8 @@ const player: Player = {
   age: 35,
   classicalRating: 2804,
   rapidRating: 2800.5,
-  blitzRating: 2867
+  blitzRating: 2867,
+  bulletRating: 2900
 };
 
 const game: Game = {

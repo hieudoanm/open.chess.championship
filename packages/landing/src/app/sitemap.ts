@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { getPosts } from '@/lib/blog';
 import rankingMetadata from '@/data/metadata.json';
 import { absoluteUrl } from '@/lib/seo';
 
@@ -6,6 +7,7 @@ export const dynamic = 'force-static';
 
 const routes = [
   { path: '/', priority: 1, changeFrequency: 'monthly' as const },
+  { path: '/blog/', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/simulation/', priority: 0.9, changeFrequency: 'monthly' as const },
   {
     path: '/simulation/fide/',
@@ -70,7 +72,12 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
+  const blogRoutes = getPosts().map((post) => ({
+    path: `/blog/${post.slug}/`,
+    priority: 0.6,
+    changeFrequency: 'monthly' as const
+  }));
+  return [...routes, ...blogRoutes].map((route) => ({
     url: absoluteUrl(route.path),
     lastModified: new Date(rankingMetadata.snapshotDate),
     changeFrequency: route.changeFrequency,

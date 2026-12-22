@@ -111,6 +111,21 @@ const PAGES = [
     path: '/simulation/chess.com/speed-chess',
     name: '13-chesscom-speed-chess',
     heading: 'Speed Chess Championship'
+  },
+  {
+    path: '/blog',
+    name: '14-blog',
+    heading: 'Blog'
+  },
+  {
+    path: '/blog/fide',
+    name: '15-blog-fide',
+    heading: 'Inside the FIDE season simulation'
+  },
+  {
+    path: '/blog/chess.com',
+    name: '16-blog-chesscom',
+    heading: 'Inside the chess.com season simulation'
   }
 ];
 
