@@ -1,0 +1,14 @@
+{
+  "name": "@open.chess.championship/wasm",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "pkg/chess_championship_wasm.js",
+  "types": "pkg/chess_championship_wasm.d.ts",
+  "files": [
+    "pkg"
+  ],
+  "scripts": {
+    "build": "./scripts/build-wasm.sh"
+  }
+}

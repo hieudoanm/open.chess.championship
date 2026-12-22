@@ -1,0 +1,3 @@
+packages:
+  - 'packages/*'
+  - 'crates/chess-championship-wasm'

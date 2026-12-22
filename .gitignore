@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+target/
+out/
+.next/
+.turbo/
+crates/chess-championship-wasm/pkg/
+crates/chess-championship-wasm/pkg-node/
+__pycache__/
+
+*.tsbuildinfo

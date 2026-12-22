@@ -1,0 +1,264 @@
+'use client';
+
+import type { KnockoutEvent, KnockoutMatch, Player } from '@/lib/simulation';
+import { useState } from 'react';
+import {
+  formatScore,
+  GameRows,
+  playerLabel,
+  SeasonShell,
+  TabButtons,
+  TournamentHeader
+} from './shared';
+
+type Tab = 'Bracket' | 'Games' | 'Rounds';
+const tabs = ['Bracket', 'Games', 'Rounds'] as const;
+
+function MatchCard({
+  match,
+  playersById
+}: {
+  match: KnockoutMatch;
+  playersById: Map<number, Player>;
+}) {
+  const firstWinner = match.winnerPlayerId === match.firstPlayerId;
+  return (
+    <article className="border-base-300 bg-base-100 w-64 shrink-0 rounded-2xl border p-3 text-sm">
+      <div className="flex items-center justify-between gap-2">
+        <span className={`truncate ${firstWinner ? 'font-black' : ''}`}>
+          {playerLabel(playersById, match.firstPlayerId)}
+        </span>
+        <span className="font-mono font-black">
+          {formatScore(match.firstScore)}
+        </span>
+      </div>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <span className={`truncate ${!firstWinner ? 'font-black' : ''}`}>
+          {playerLabel(playersById, match.secondPlayerId)}
+        </span>
+        <span className="font-mono font-black">
+          {formatScore(match.secondScore)}
+        </span>
+      </div>
+      <div className="text-base-content/70 mt-2 flex items-center justify-between gap-2 text-xs">
+        <span>{match.decidedAt}</span>
+        <span>{match.games.length} games</span>
+      </div>
+    </article>
+  );
+}
+
+export function BracketView({
+  event,
+  playersById
+}: {
+  event: KnockoutEvent;
+  playersById: Map<number, Player>;
+}) {
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-max items-start gap-4">
+          {event.rounds.map((round) => (
+            <section key={round.name} className="flex w-68 flex-col gap-3">
+              <h3 className="rounded-full bg-base-100 py-1 text-center text-sm font-black">
+                {round.label}
+                <span className="ml-2 font-normal">{round.matches.length}</span>
+              </h3>
+              {round.matches.map((match) => (
+                <MatchCard
+                  key={match.id}
+                  match={match}
+                  playersById={playersById}
+                />
+              ))}
+            </section>
+          ))}
+        </div>
+      </div>
+      <div className="border-base-300 bg-base-100 overflow-x-auto rounded-3xl border">
+        <table className="table table-sm">
+          <thead>
+            <tr>
+              <th>Place</th>
+              <th>Player</th>
+              <th className="text-right">FIDE pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {event.placements.slice(0, 32).map((placement) => (
+              <tr
+                key={placement.playerId}
+                className={placement.place <= 4 ? 'font-semibold' : undefined}
+              >
+                <td>{placement.place}</td>
+                <td>{playerLabel(playersById, placement.playerId)}</td>
+                <td className="text-right font-black">
+                  {formatScore(placement.points)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export function MatchGamesView({
+  event,
+  playersById
+}: {
+  event: KnockoutEvent;
+  playersById: Map<number, Player>;
+}) {
+  const [roundIndex, setRoundIndex] = useState(0);
+  const round = event.rounds[roundIndex] ?? event.rounds[0];
+  return (
+    <div className="flex flex-col gap-3">
+      <label className="flex items-center gap-2 text-sm font-semibold">
+        Bracket round
+        <select
+          className="select select-sm select-bordered"
+          value={roundIndex}
+          onChange={(event) => setRoundIndex(Number(event.target.value))}
+        >
+          {event.rounds.map((entry, index) => (
+            <option key={entry.name} value={index}>
+              {entry.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="flex flex-col gap-3">
+        {round.matches.map((match) => (
+          <details
+            key={match.id}
+            className="collapse-arrow border-base-300 bg-base-100 collapse rounded-3xl border"
+          >
+            <summary className="collapse-title text-sm font-bold">
+              {match.label}: {playerLabel(playersById, match.firstPlayerId)}{' '}
+              {formatScore(match.firstScore)} — {formatScore(match.secondScore)}{' '}
+              {playerLabel(playersById, match.secondPlayerId)}{' '}
+              <span className="ml-2 font-normal">
+                winner: {playerLabel(playersById, match.winnerPlayerId)}
+              </span>
+            </summary>
+            <div className="collapse-content">
+              <GameRows games={match.games} playersById={playersById} />
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function KnockoutRoundsView({
+  event,
+  playersById
+}: {
+  event: KnockoutEvent;
+  playersById: Map<number, Player>;
+}) {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {event.rounds.map((round) => {
+        const gameCount = round.matches.reduce(
+          (count, match) => count + match.games.length,
+          0
+        );
+        const tiebreaks = round.matches.filter(
+          (match) =>
+            match.decidedAt !== 'Classical games' &&
+            match.decidedAt !== 'Four-game match'
+        ).length;
+        return (
+          <details
+            key={round.name}
+            className="collapse-arrow border-base-300 bg-base-100 collapse rounded-3xl border"
+          >
+            <summary className="collapse-title font-bold">
+              {round.label}
+              <span className="ml-2 text-sm font-normal">
+                {round.matches.length} matches · {gameCount} games · {tiebreaks}{' '}
+                tie-breaks
+              </span>
+            </summary>
+            <div className="collapse-content">
+              <div className="flex flex-wrap gap-2">
+                {round.matches.map((match) => (
+                  <span
+                    key={match.id}
+                    className="badge badge-outline rounded-full px-3 py-3"
+                  >
+                    {playerLabel(playersById, match.winnerPlayerId)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
+function KnockoutEventView({
+  event,
+  playersById,
+  eyebrow
+}: {
+  event: KnockoutEvent;
+  playersById: Map<number, Player>;
+  eyebrow: string;
+}) {
+  const [active, setActive] = useState<Tab>('Bracket');
+  const gameCount = event.rounds.reduce(
+    (count, round) =>
+      count +
+      round.matches.reduce((inner, match) => inner + match.games.length, 0),
+    0
+  );
+  return (
+    <>
+      <TournamentHeader
+        eyebrow={eyebrow}
+        title={event.name}
+        format={`${event.format} · ${gameCount} simulated games`}
+        championId={event.championPlayerId}
+        playersById={playersById}
+      />
+      <TabButtons tabs={tabs} active={active} setActive={setActive} />
+      {active === 'Bracket' && (
+        <BracketView event={event} playersById={playersById} />
+      )}
+      {active === 'Games' && (
+        <MatchGamesView event={event} playersById={playersById} />
+      )}
+      {active === 'Rounds' && (
+        <KnockoutRoundsView event={event} playersById={playersById} />
+      )}
+    </>
+  );
+}
+
+export default function KnockoutEventApp({
+  eventKey,
+  eyebrow
+}: {
+  eventKey: 'worldCup';
+  eyebrow: string;
+}) {
+  return (
+    <SeasonShell>
+      {({ season, playersById }) => (
+        <KnockoutEventView
+          event={season[eventKey]}
+          playersById={playersById}
+          eyebrow={eyebrow}
+        />
+      )}
+    </SeasonShell>
+  );
+}

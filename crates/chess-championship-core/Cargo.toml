@@ -1,0 +1,9 @@
+[package]
+name = "chess-championship-core"
+description = "Deterministic chess championship season simulation engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
