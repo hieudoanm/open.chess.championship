@@ -2,7 +2,7 @@
 name = "open-chess-championship-data"
 version = "0.0.1"
 description = "FIDE and chess.com player-data synchronization for open.chess.championship"
-requires-python = ">=3.12"
+requires-python = "==3.15.3"
 dependencies = [
     "pyyaml==6.0.3",
 ]
