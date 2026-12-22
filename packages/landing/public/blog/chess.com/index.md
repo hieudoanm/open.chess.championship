@@ -90,7 +90,7 @@ This creates the familiar arena incentive: streaks matter enormously. A player c
 
 ### Arena standings tie-breaks
 
-Bullet Brawl standings are ordered by arena score, then longest win streak, then wins, then fewest losses, then blitz rating, then player id for total determinism. Because players complete different numbers of games, raw wins alone are not enough; streak quality and loss avoidance both matter.
+Bullet Brawl standings are ordered by arena score, then longest win streak, then wins, then fewest losses, then bullet rating, then player id for total determinism. Because players complete different numbers of games, raw wins alone are not enough; streak quality and loss avoidance both matter.
 
 The full 128-player field receives normal major achievement points through the top thirty-two. Winning the arena is therefore doubly difficult: a player must be strong, fast, durable, and able to convert streaks under the scoring system.
 

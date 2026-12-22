@@ -503,9 +503,9 @@ export default function HomePage() {
             <PiClock className="h-7 w-7" aria-hidden="true" />
             <h2 className="mt-3 font-bold">Rating-aware results</h2>
             <p className="mt-2 text-sm">
-              Classical, rapid and blitz ratings are separate inputs. Draw rates
-              and volatility change by time control, while Chess960 adds
-              variance.
+              Classical, rapid, blitz and online bullet ratings are separate
+              inputs. Draw rates and volatility change by time control, while
+              Chess960 adds variance.
             </p>
           </div>
           <div className="border-base-300 rounded-3xl border p-5">
