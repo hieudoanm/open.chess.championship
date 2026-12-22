@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor
+} from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { initializeTestWasm } from '@/test/wasm';
 import ChesscomSeasonHub from './ChesscomSeasonHub';
@@ -30,6 +36,29 @@ describe('simulation applications', () => {
     expect(screen.getByRole('link', { name: /Rapid & Blitz/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: /World Cup/ })).toBeTruthy();
     expect(screen.getByText(/Tie-break: classical rating/)).toBeTruthy();
+  });
+
+  it('applies typed seeds without a separate resimulate button', async () => {
+    render(<SeasonHub />);
+    expect(
+      await screen.findByRole('heading', { name: 'FIDE points race' })
+    ).toBeTruthy();
+
+    expect(screen.queryByRole('button', { name: /Resimulate/ })).toBeNull();
+    const randomButton = screen.getByRole('button', {
+      name: /Random universe/
+    });
+    expect(randomButton.className).toContain('btn-primary');
+
+    const input = screen.getByLabelText('Season seed') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'custom-test-seed' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    await waitFor(() => {
+      expect(
+        (screen.getByLabelText('Season seed') as HTMLInputElement).value
+      ).toBe('custom-test-seed');
+    });
   });
 
   it('switches between Rapid and Blitz tournament sections', async () => {

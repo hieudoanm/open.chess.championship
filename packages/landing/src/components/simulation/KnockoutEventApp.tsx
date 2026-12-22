@@ -1,11 +1,13 @@
 'use client';
 
 import type { KnockoutEvent, KnockoutMatch, Player } from '@/lib/simulation';
+import { CompetitionNavigation } from './competitionNavigation';
 import { useState } from 'react';
 import {
   formatScore,
   GameRows,
   LazyDisclosure,
+  placementRowClass,
   playerLabel,
   SeasonShell,
   TabButtons,
@@ -94,7 +96,7 @@ export function BracketView({
             {event.placements.slice(0, 32).map((placement) => (
               <tr
                 key={placement.playerId}
-                className={placement.place <= 4 ? 'font-semibold' : undefined}
+                className={placementRowClass(placement.place)}
               >
                 <td>{placement.place}</td>
                 <td>{playerLabel(playersById, placement.playerId)}</td>
@@ -247,6 +249,7 @@ export function KnockoutEventView({
         championId={event.championPlayerId}
         playersById={playersById}
       />
+      <CompetitionNavigation competitionId={event.id} />
       <TabButtons tabs={tabs} active={active} setActive={setActive} />
       {active === 'Bracket' && (
         <BracketView

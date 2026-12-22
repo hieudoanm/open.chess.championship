@@ -48,7 +48,7 @@ function RaceTable({
               <tr
                 key={row.playerId}
                 className={
-                  row.qualified ? 'bg-base-200 font-semibold' : undefined
+                  row.qualified ? 'bg-success/10 font-semibold' : undefined
                 }
               >
                 <td>
@@ -57,7 +57,7 @@ function RaceTable({
                     {row.qualified && (
                       <PiCheckCircle
                         aria-label="Qualified"
-                        className="h-4 w-4"
+                        className="text-success h-4 w-4"
                       />
                     )}
                   </span>
@@ -78,10 +78,10 @@ function RaceTable({
                 <td className="text-right">
                   {formatScore(row.breakdown.chess960GrandSwiss)}
                 </td>
-                <td className="text-right font-black">
+                <td className="text-info text-right font-black">
                   {formatScore(row.breakdown.total)}
                 </td>
-                <td className="text-right">
+                <td className="text-warning text-right font-bold">
                   {row.championshipPlace ? `#${row.championshipPlace}` : '—'}
                 </td>
               </tr>
@@ -139,7 +139,7 @@ function SeasonHubView({
         </div>
       </section>
 
-      <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <EventCard
           href="/simulation/fide/rapid-blitz"
           title="Rapid & Blitz"
@@ -172,16 +172,18 @@ function SeasonHubView({
             season.chess960GrandSwiss.championPlayerId
           )}`}
         />
-        <EventCard
-          href="/simulation/fide/championship"
-          title="Championship"
-          text={`Venue: ${season.championshipHostCity}\nChampion: ${championName(
-            season,
-            playersById,
-            season.championship.championPlayerId
-          )}`}
-        />
       </section>
+
+      <EventCard
+        href="/simulation/fide/championship"
+        title="World Championship Tournament"
+        featured
+        text={`Venue: ${season.championshipHostCity}\nChampion: ${championName(
+          season,
+          playersById,
+          season.championship.championPlayerId
+        )}`}
+      />
 
       <section className="border-base-300 bg-base-100 rounded-3xl border p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

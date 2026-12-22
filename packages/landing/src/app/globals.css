@@ -22,11 +22,11 @@
   --color-accent-content: oklch(0.98 0 0);
   --color-neutral: oklch(0.35 0 0);
   --color-neutral-content: oklch(0.98 0 0);
-  --color-info: oklch(0.35 0 0);
+  --color-info: oklch(0.46 0.11 245);
   --color-info-content: oklch(0.98 0 0);
-  --color-success: oklch(0.32 0 0);
+  --color-success: oklch(0.43 0.1 155);
   --color-success-content: oklch(0.98 0 0);
-  --color-warning: oklch(0.32 0 0);
+  --color-warning: oklch(0.46 0.1 75);
   --color-warning-content: oklch(0.98 0 0);
   --color-error: oklch(0.48 0.18 27);
   --color-error-content: oklch(0.98 0 0);

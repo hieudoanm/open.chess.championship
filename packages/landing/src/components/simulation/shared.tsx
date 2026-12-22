@@ -13,7 +13,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import {
-  PiArrowCounterClockwise,
   PiArrowRight,
   PiDiceFive,
   PiDownloadSimple,
@@ -102,6 +101,11 @@ function SeasonControls<TSeason extends SimulationSeasonShape>({
     URL.revokeObjectURL(url);
   };
 
+  const commitSeed = () => {
+    const cleanSeed = draft.trim();
+    if (cleanSeed && cleanSeed !== seed) setSeed(cleanSeed);
+  };
+
   return (
     <section className="border-base-300 bg-base-100 rounded-3xl border p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -110,22 +114,28 @@ function SeasonControls<TSeason extends SimulationSeasonShape>({
           <input
             className="input input-sm input-bordered w-56"
             value={draft}
+            aria-label="Season seed"
+            title="Press Enter or leave the field to simulate this seed"
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') setSeed(draft);
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                commitSeed();
+              }
             }}
+            onBlur={commitSeed}
           />
         </label>
         <button
           type="button"
           className="btn btn-primary btn-sm"
-          onClick={() => setSeed(draft)}
+          onClick={randomize}
         >
-          <PiArrowCounterClockwise aria-hidden="true" /> Resimulate
-        </button>
-        <button type="button" className="btn btn-sm" onClick={randomize}>
           <PiDiceFive aria-hidden="true" /> Random universe
         </button>
+        <span className="text-xs opacity-60">
+          Edit the seed, then press Enter or leave the field.
+        </span>
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden text-xs md:inline">
             {season.metadata.snapshotDate} · deterministic WASM
@@ -300,6 +310,22 @@ export function TabButtons<T extends string>({
   );
 }
 
+export function placementRowClass(place: number) {
+  if (place === 1) return 'bg-warning/15 font-semibold';
+  if (place === 2) return 'bg-base-200 font-semibold';
+  if (place <= 4) return 'bg-success/10 font-semibold';
+  if (place <= 8) return 'bg-info/10 font-semibold';
+  return undefined;
+}
+
+export function placementBadgeClass(place: number) {
+  if (place === 1) return 'border-warning/30 bg-warning/15 text-warning';
+  if (place === 2) return 'border-base-300 bg-base-200 text-base-content';
+  if (place <= 4) return 'border-success/30 bg-success/15 text-success';
+  if (place <= 8) return 'border-info/30 bg-info/15 text-info';
+  return 'border-base-300 bg-base-100 text-base-content/70';
+}
+
 export function StandingsTable({
   standings,
   placements,
@@ -351,22 +377,37 @@ export function StandingsTable({
           {standings.map((row) => {
             const player = playersById.get(row.playerId);
             return (
-              <tr
-                key={row.playerId}
-                className={row.rank <= 8 ? 'font-semibold' : undefined}
-              >
-                <td>{row.rank}</td>
+              <tr key={row.playerId} className={placementRowClass(row.rank)}>
+                <td>
+                  <span
+                    className={`badge badge-sm rounded-full ${placementBadgeClass(row.rank)}`}
+                  >
+                    {row.rank}
+                  </span>
+                </td>
                 <td>{player ? displayName(player.name) : row.playerId}</td>
                 <td>{player?.federationCode}</td>
                 <td className="text-right">
                   {player ? formatRating(player[ratingKey]) : '—'}
                 </td>
-                <td className="text-right font-black">
+                <td className="text-info text-right font-black">
                   {formatScore(row.points)}
                 </td>
-                <td className="text-right">{row.wins}</td>
-                <td className="text-right">{row.draws}</td>
-                <td className="text-right">{row.losses}</td>
+                <td
+                  className={`text-right font-semibold ${row.wins > 0 ? 'text-success' : 'text-base-content/50'}`}
+                >
+                  {row.wins}
+                </td>
+                <td
+                  className={`text-right font-semibold ${row.draws > 0 ? 'text-warning' : 'text-base-content/50'}`}
+                >
+                  {row.draws}
+                </td>
+                <td
+                  className={`text-right font-semibold ${row.losses > 0 ? 'text-error' : 'text-base-content/50'}`}
+                >
+                  {row.losses}
+                </td>
                 <td className="text-right">{row.games}</td>
                 {showSwissTiebreaks && (
                   <>
@@ -380,10 +421,12 @@ export function StandingsTable({
                   </>
                 )}
                 {showStreaks && (
-                  <td className="text-right">{row.longestWinStreak}</td>
+                  <td className="text-success text-right font-semibold">
+                    {row.longestWinStreak}
+                  </td>
                 )}
                 {showFidePoints && (
-                  <td className="text-right font-bold">
+                  <td className="text-info text-right font-bold">
                     {formatScore(pointsByPlayer.get(row.playerId) ?? 0)}
                   </td>
                 )}
@@ -530,24 +573,41 @@ export function RoundsAccordion({
 export function EventCard({
   href,
   title,
-  text
+  text,
+  featured = false
 }: {
   href: string;
   title: string;
   text: string;
+  featured?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="group border-base-300 bg-base-100 hover:bg-base-200 rounded-3xl border p-5 transition-colors"
+      className={`group rounded-3xl border transition-colors ${
+        featured
+          ? 'border-warning/50 bg-warning/10 hover:bg-warning/20 p-6'
+          : 'border-base-300 bg-base-100 hover:bg-base-200 p-5'
+      }`}
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className="font-black">{title}</h3>
-          <p className="mt-1 text-sm whitespace-pre-line">{text}</p>
+          {featured && (
+            <span className="badge badge-warning mb-3 rounded-full border-none">
+              Season finale
+            </span>
+          )}
+          <h3 className={`font-black ${featured ? 'text-2xl' : ''}`}>
+            {title}
+          </h3>
+          <p
+            className={`mt-1 whitespace-pre-line ${featured ? 'text-base' : 'text-sm'}`}
+          >
+            {text}
+          </p>
         </div>
         <PiArrowRight
-          className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1"
+          className={`${featured ? 'h-7 w-7' : 'h-5 w-5'} shrink-0 transition-transform group-hover:translate-x-1`}
           aria-hidden="true"
         />
       </div>

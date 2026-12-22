@@ -12,9 +12,11 @@ import {
   MatchCard,
   MatchGamesView
 } from './KnockoutEventApp';
+import { CompetitionNavigation } from './competitionNavigation';
 import {
   ChesscomSeasonShell,
   formatScore,
+  placementRowClass,
   playerLabel,
   TabButtons,
   TournamentHeader
@@ -71,7 +73,7 @@ function PlacementsTable({
             return (
               <tr
                 key={placement.playerId}
-                className={placement.place <= 4 ? 'font-semibold' : undefined}
+                className={placementRowClass(placement.place)}
               >
                 <td>{placement.place}</td>
                 <td>{playerLabel(playersById, placement.playerId)}</td>
@@ -181,6 +183,7 @@ function EsportsWorldCupView({
         championId={event.championPlayerId}
         playersById={playersById}
       />
+      <CompetitionNavigation competitionId={event.id} />
       <TabButtons tabs={tabs} active={active} setActive={setActive} />
       {active === 'Standings' && (
         <PlacementsTable event={event} playersById={playersById} />

@@ -43,7 +43,7 @@ function RaceTable({
               <tr
                 key={row.playerId}
                 className={
-                  row.qualified ? 'bg-base-200 font-semibold' : undefined
+                  row.qualified ? 'bg-success/10 font-semibold' : undefined
                 }
               >
                 <td>
@@ -52,7 +52,7 @@ function RaceTable({
                     {row.qualified && (
                       <PiCheckCircle
                         aria-label="Qualified"
-                        className="h-4 w-4"
+                        className="text-success h-4 w-4"
                       />
                     )}
                   </span>
@@ -70,10 +70,10 @@ function RaceTable({
                 <td className="text-right">
                   {formatScore(row.breakdown.openRapid)}
                 </td>
-                <td className="text-right font-black">
+                <td className="text-info text-right font-black">
                   {formatScore(row.breakdown.total)}
                 </td>
-                <td className="text-right">
+                <td className="text-warning text-right font-bold">
                   {row.championshipPlace ? `#${row.championshipPlace}` : '—'}
                 </td>
               </tr>
@@ -127,7 +127,7 @@ function ChesscomSeasonHubView({
         </div>
       </section>
 
-      <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <EventCard
           href="/simulation/chess.com/bullet-brawl"
           title="Bullet Brawl"
@@ -148,12 +148,14 @@ function ChesscomSeasonHubView({
           title="Open Rapid"
           text={`October · 10+0 · ${championName(playersById, season.openRapid.championPlayerId)}`}
         />
-        <EventCard
-          href="/simulation/chess.com/speed-chess"
-          title="Speed Chess"
-          text={`Finale · ${championName(playersById, season.speedChess.championPlayerId)}`}
-        />
       </section>
+
+      <EventCard
+        href="/simulation/chess.com/speed-chess"
+        title="Speed Chess Championship"
+        featured
+        text={`Season finale · Champion: ${championName(playersById, season.speedChess.championPlayerId)}\nSeeded eight-player bracket · 2×10+0, 4×3+0 and 8×1+0`}
+      />
 
       <section className="border-base-300 bg-base-100 rounded-3xl border p-5">
         <h2 className="text-xl font-black">Qualification rules</h2>

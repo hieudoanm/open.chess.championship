@@ -7,6 +7,7 @@ import {
   MatchGamesView,
   KnockoutRoundsView
 } from './KnockoutEventApp';
+import { CompetitionNavigation } from './competitionNavigation';
 import { StandingsGamesRounds } from './StandingsEventApp';
 import {
   displayName,
@@ -160,6 +161,7 @@ function RapidBlitzView({
         championLabel={`Rapid: ${displayName(playersById.get(event.rapid.championPlayerId)?.name ?? '')} · Blitz: ${displayName(playersById.get(event.blitzKnockout.championPlayerId)?.name ?? '')}`}
         playersById={playersById}
       />
+      <CompetitionNavigation competitionId={event.id} />
       <TabButtons tabs={sectionTabs} active={section} setActive={setSection} />
       {section === 'Rapid' ? (
         <StandingsGamesRounds

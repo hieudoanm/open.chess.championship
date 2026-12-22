@@ -96,3 +96,66 @@ test('hierarchical back button is hidden at home and visible inside the site', a
   await back.click();
   await expect(page).toHaveURL(/\/simulation\/fide\/?$/);
 });
+
+test('competition navigation moves between adjacent events', async ({
+  page
+}) => {
+  await page.goto('/simulation/fide/grand-swiss');
+  await page
+    .getByRole('link', { name: 'Previous competition: World Rapid & Blitz' })
+    .click();
+  await expect(page).toHaveURL(/\/simulation\/fide\/rapid-blitz\/?$/);
+  await expect(
+    page.getByRole('heading', { name: 'FIDE World Rapid & Blitz' }).first()
+  ).toBeVisible();
+
+  await page.goto('/simulation/fide/grand-swiss');
+  await page.getByRole('link', { name: 'Next competition: World Cup' }).click();
+  await expect(page).toHaveURL(/\/simulation\/fide\/world-cup\/?$/);
+  await expect(
+    page.getByRole('heading', { name: 'FIDE World Cup' }).first()
+  ).toBeVisible();
+
+  await page.goto('/simulation/chess.com/speed-chess');
+  await expect(page.getByText('Final').first()).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Next', exact: true })
+  ).toBeDisabled();
+});
+
+test('season hubs present each finale as a separate featured card', async ({
+  page
+}) => {
+  await page.goto('/simulation/fide');
+  const fideFinale = page.getByRole('link', {
+    name: /World Championship Tournament/
+  });
+  await expect(fideFinale).toBeVisible();
+  await expect(
+    fideFinale.getByText('Season finale', { exact: true })
+  ).toBeVisible();
+
+  await page.goto('/simulation/chess.com');
+  const chesscomFinale = page.getByRole('link', {
+    name: /Speed Chess Championship/
+  });
+  await expect(chesscomFinale).toBeVisible();
+  await expect(
+    chesscomFinale.getByText('Season finale', { exact: true })
+  ).toBeVisible();
+});
+
+test('seed editing uses Enter or blur and random universe is primary', async ({
+  page
+}) => {
+  await page.goto('/simulation/fide');
+  await expect(page.getByRole('button', { name: /Resimulate/ })).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: /Random universe/ })
+  ).toHaveClass(/btn-primary/);
+
+  const seedInput = page.getByLabel('Season seed');
+  await seedInput.fill('playwright-seed');
+  await seedInput.press('Enter');
+  await expect(page.getByLabel('Season seed')).toHaveValue('playwright-seed');
+});

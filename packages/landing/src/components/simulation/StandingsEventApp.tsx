@@ -1,6 +1,7 @@
 'use client';
 
 import type { EventPlacement, Game, Player, Standing } from '@/lib/simulation';
+import { CompetitionNavigation } from './competitionNavigation';
 import { useMemo, useState } from 'react';
 import {
   GameRows,
@@ -122,6 +123,7 @@ export function StandingsEventView({
         championId={event.championPlayerId}
         playersById={playersById}
       />
+      <CompetitionNavigation competitionId={event.id} />
       <StandingsGamesRounds
         event={event}
         playersById={playersById}
