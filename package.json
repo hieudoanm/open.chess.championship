@@ -28,7 +28,9 @@
     "prepare": "husky || true",
     "test:coverage": "turbo run test:coverage",
     "test:coverage:rust": "./scripts/test-rust-coverage.sh",
-    "test:coverage:all": "pnpm test:coverage:rust && pnpm test:coverage"
+    "test:coverage:all": "pnpm test:coverage:rust && pnpm test:coverage",
+    "test:e2e": "pnpm --filter @open.chess.championship/landing test:e2e",
+    "e2e:screenshots": "pnpm --filter @open.chess.championship/landing e2e:screenshots"
   },
   "devDependencies": {
     "prettier": "3.10.3",

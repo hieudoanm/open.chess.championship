@@ -6,7 +6,7 @@ A pnpm + Turborepo monorepo containing deterministic parallel FIDE and chess.com
 
 - `crates/chess-championship-core` — framework-free deterministic season engine. It embeds the top-128 player data, simulates Swiss events, arena scoring, knockouts, the Esports World Cup, the double round-robin championship, achievement-point races, fixed venues, and championship host bidding.
 - `crates/chess-championship-wasm` — thin `wasm-bindgen` JSON-in/JSON-out shell over the core. `scripts/build-wasm.sh` produces ignored `pkg/` and `pkg-node/` artifacts; `scripts/smoke-wasm.mjs` validates them.
-- `packages/landing` (`@open.chess.championship/landing`) — Next.js static export. `/` explains the concept; `/simulation` is a circuit selector; `/simulation/fide` contains the FIDE season and event subroutes; `/simulation/chess.com` contains the chess.com season and event subroutes.
+- `packages/landing` (`@open.chess.championship/landing`) — Next.js static export. `/` explains the concept; `/simulation` is a circuit selector; `/simulation/fide` contains the FIDE season and event subroutes; `/simulation/chess.com` contains the chess.com season and event subroutes. SEO/GEO helpers live in `packages/landing/src/lib/seo.ts`; keep route metadata, JSON-LD, sitemap entries, and `public/llms*.txt` synchronized when routes or facts change.
 - `packages/landing/src/lib/simulation` — typed TypeScript adapter over the WASM API. It owns no competition logic.
 - `packages/data/sync_players.py` — reproducible 2700chess.com/Wayback data extraction into `packages/data/json/players.json`, `crates/chess-championship-core/data/`, and `packages/landing/src/data/`.
 
@@ -20,6 +20,8 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm test:coverage:all
+pnpm test:e2e
+pnpm e2e:screenshots
 pnpm players:sync
 pnpm wasm
 
@@ -45,4 +47,4 @@ node crates/chess-championship-wasm/scripts/smoke-wasm.mjs
 
 ## Validation
 
-Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `./scripts/test-rust-coverage.sh`, the WASM build script, the WASM smoke test, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:coverage:all`, and `pnpm build` after engine or UI changes. Coverage gates require at least 80% for each Rust crate (regions/functions/lines), the landing TypeScript package (statements/branches/functions/lines), and the Python data package.
+Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `./scripts/test-rust-coverage.sh`, the WASM build script, the WASM smoke test, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:coverage:all`, `pnpm test:e2e`, and `pnpm build` after engine or UI changes. Run `pnpm e2e:screenshots` after visual or route changes; it captures every public route as a full-height PNG in `packages/landing/screenshots`. Coverage gates require at least 80% for each Rust crate (regions/functions/lines), the landing TypeScript package (statements/branches/functions/lines), and the Python data package.

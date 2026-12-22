@@ -55,7 +55,7 @@ function PlacementsTable({
 }) {
   return (
     <div className="border-base-300 bg-base-100 overflow-x-auto rounded-3xl border">
-      <table className="table table-sm">
+      <table className="table-sm table">
         <thead>
           <tr>
             <th>Place</th>

@@ -1,28 +1,79 @@
 import type { MetadataRoute } from 'next';
+import rankingMetadata from '@/data/metadata.json';
+import { absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
-import { SITE_URL } from '@/lib/seo';
 
 const routes = [
-  '',
-  'simulation',
-  'simulation/fide',
-  'simulation/fide/rapid-blitz',
-  'simulation/fide/grand-swiss',
-  'simulation/fide/world-cup',
-  'simulation/fide/chess960-grand-swiss',
-  'simulation/fide/championship',
-  'simulation/chess.com',
-  'simulation/chess.com/bullet-brawl',
-  'simulation/chess.com/titled-tuesday',
-  'simulation/chess.com/esports-world-cup',
-  'simulation/chess.com/open-rapid',
-  'simulation/chess.com/speed-chess'
+  { path: '/', priority: 1, changeFrequency: 'monthly' as const },
+  { path: '/simulation/', priority: 0.9, changeFrequency: 'monthly' as const },
+  {
+    path: '/simulation/fide/',
+    priority: 0.9,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/fide/rapid-blitz/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/fide/grand-swiss/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/fide/world-cup/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/fide/chess960-grand-swiss/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/fide/championship/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/',
+    priority: 0.9,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/bullet-brawl/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/titled-tuesday/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/esports-world-cup/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/open-rapid/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  },
+  {
+    path: '/simulation/chess.com/speed-chess/',
+    priority: 0.8,
+    changeFrequency: 'monthly' as const
+  }
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${SITE_URL}/${route}`,
-    lastModified: new Date('2026-12-22')
+    url: absoluteUrl(route.path),
+    lastModified: new Date(rankingMetadata.snapshotDate),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority
   }));
 }

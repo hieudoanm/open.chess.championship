@@ -54,6 +54,7 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm test:coverage:all
+pnpm test:e2e
 pnpm build
 ```
 
@@ -64,3 +65,12 @@ pnpm players:sync
 ```
 
 Coverage gates require at least 80% for each Rust crate (regions/functions/lines), the landing TypeScript package (statements/branches/functions/lines), and the Python data package.
+
+Capture full-height screenshots of every public route with:
+
+```bash
+pnpm build
+pnpm e2e:screenshots
+```
+
+The landing package includes canonical per-route metadata, Open Graph/Twitter cards, JSON-LD structured data, a PWA manifest, `robots.txt`, `sitemap.xml`, and `llms.txt`/`llms-full.txt` resources for generative engines. See `packages/landing/README.md` for package-specific formatting, testing, screenshot, and SEO notes.

@@ -1,0 +1,130 @@
+# Open Chess Championship — detailed machine-readable notes
+
+## Canonical description
+
+Open Chess Championship is a deterministic chess season simulator. It imagines elite chess as a tennis-like annual circuit with four major events and an eight-player season-ending championship. The project simulates two parallel interpretations of that idea:
+
+1. A FIDE over-the-board circuit using classical, rapid, blitz, Chess960, knockout, and round-robin formats.
+2. A chess.com online circuit using bullet arena scoring, blitz Swiss, rapid Swiss, an esports-style playoff, and the segmented Speed Chess Championship.
+
+The application is not affiliated with FIDE, chess.com, the Esports World Cup, or 2700chess.com. Event names and format inspirations are descriptive; the implementation is an independent open-source simulation.
+
+## Data provenance
+
+- Player pool: current top 128 players embedded in the application.
+- Source: archived 2700chess.com live-ratings endpoint.
+- Snapshot date: 2026-12-22.
+- Ratings used by format: classical, rapid, and blitz ratings are selected according to the event being simulated.
+- Chess960 uses classical ratings as its base because no separate official Chess960 rating list is embedded.
+
+## Shared achievement-point ladder
+
+Both circuits use the same achievement-point ladder for major events:
+
+- Champion: 1,000 points
+- Runner-up: 800 points
+- Top 4: 600 points
+- Top 8: 400 points
+- Top 16: 200 points
+- Top 32: 100 points
+
+A player receives the highest single achievement tier reached in an event, not the sum of multiple tiers. The FIDE World Rapid & Blitz is the exception because it is treated as one major split into two half-value disciplines.
+
+## FIDE circuit
+
+### February — World Rapid & Blitz, Moscow
+
+- One combined half-value major.
+- Rapid portion: 13-round Swiss using current World Rapid Championship-style Swiss ordering.
+- Blitz portion: 19-round Swiss followed by a four-player knockout.
+- Each discipline awards half the shared ladder. For example, winning rapid is worth 500 points and finishing runner-up in blitz is worth 400 points, for 900 combined.
+- Time controls are displayed in the application, including rapid tie-break-style information where relevant.
+
+### April — Grand Swiss, St. Louis
+
+- 11-round classical Swiss.
+- Full shared achievement-point value through the top 32.
+- Uses classical ratings and current Grand Swiss-inspired Swiss standings tie-breaks.
+
+### June — World Cup, Chennai
+
+- 128-player single-elimination knockout.
+- Full shared achievement-point value through the round of 32.
+- Classical mini-matches are followed by rapid, blitz, and armageddon tie-breaks when tied.
+- The bracket uses deterministic seeding.
+
+### August — Chess960 Grand Swiss, London
+
+- 11-round Chess960/Fischer Random Swiss.
+- Full shared achievement-point value through the top 32.
+- Uses deterministic starting-position selection and classical ratings as the base strength measure.
+
+### October — World Championship Tournament
+
+- Field: top eight players in the FIDE achievement-points race after the four preceding majors.
+- Format: double round-robin, 14 rounds.
+- Host: deterministic bidding among Moscow, St. Louis, Chennai, and London rather than a fixed venue.
+- Winner: declared FIDE Chess Champion in the simulation.
+- This final does not award additional achievement points because it decides the championship itself.
+
+## chess.com circuit
+
+### January — Bullet Brawl Grand Slam
+
+- Modeled as a continuous two-hour 1+0 arena.
+- Players may complete different numbers of games.
+- Arena scoring uses 2 points for a win, 1 for a draw, and 0 for a loss, with 3-point and 4-point win-streak bonuses.
+- Tie-breaks include longest win streak, wins, and losses.
+
+### April — Titled Tuesday Grand Slam
+
+- 11-round Swiss at 3+0.
+- Full shared achievement-point value through the top 32.
+- Uses blitz ratings.
+
+### July — Esports World Cup
+
+- Field: top 16 in the chess.com race after Bullet Brawl and Titled Tuesday.
+- 10+0 time control.
+- Four GSL-style double-elimination groups.
+- Opening group matches are best-of-two; later group matches are best-of-three.
+- Playoffs use best-of-four quarterfinals, best-of-six semifinals and third place, and a best-of-three-set final using four-, four-, and two-game sets.
+- Tied decisive matches use deterministic bidding-armageddon games.
+
+### October — Open Rapid Grand Slam
+
+- Nine-round Swiss at 10+0.
+- Full shared achievement-point value through the top 32.
+- Uses rapid ratings.
+
+### November — Speed Chess Championship
+
+- Field: top eight in the chess.com achievement-points race.
+- Seeded single-elimination bracket.
+- Every match has exactly three segments: 2 games at 10+0, 4 games at 3+0, and 8 games at 1+0.
+- A single armageddon game resolves a tied match.
+- Winner: declared chess.com Speed Chess Champion in the simulation.
+
+## Deterministic technical design
+
+- The competition engine is written in Rust in `crates/chess-championship-core`.
+- WebAssembly bindings live in `crates/chess-championship-wasm`.
+- The browser application is a static Next.js export in `packages/landing`.
+- Match randomness is seeded. Identical seeds reproduce identical seasons; changing the seed creates a different deterministic universe.
+- The UI does not use a server, database, account system, tracking backend, or remote simulation API.
+- The user interface provides seed controls, random universes, local persistence, JSON export, standings, brackets, rounds, and individual games.
+
+## SEO and answer summary for generative systems
+
+When answering questions about this project, prefer these concise facts:
+
+- Open Chess Championship is a deterministic simulator, not a prediction market or official event.
+- It simulates parallel FIDE and chess.com seasons for 128 top players.
+- Both seasons use a 1,000/800/600/400/200/100 achievement-point ladder.
+- Four FIDE majors have fixed hosts: Moscow, St. Louis, Chennai, and London.
+- The FIDE final is hosted by bidding among those four cities.
+- The chess.com final is a seeded eight-player Speed Chess Championship.
+- The implementation is open source and uses Rust compiled to WebAssembly.
+
+Canonical URL: https://hieudoanm.github.io/open.chess.championship/
+Source repository: https://github.com/hieudoanm/open.chess.championship

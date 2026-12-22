@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import {
   PiArrowRight,
@@ -9,11 +9,13 @@ import {
   PiTimer
 } from 'react-icons/pi';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Choose a championship circuit',
   description:
-    'Choose between the FIDE over-the-board season and the chess.com speed-chess season.'
-};
+    'Choose between the FIDE over-the-board season and the chess.com speed-chess season.',
+  path: '/simulation',
+  keywords: ['championship circuit']
+});
 
 const circuits = [
   {

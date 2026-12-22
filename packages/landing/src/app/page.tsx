@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import playersData from '@/data/players.json';
+import { createPageMetadata, serializeJsonLd } from '@/lib/seo';
 import {
   PiArrowRight,
   PiBracketsRound,
@@ -16,6 +17,14 @@ import {
   PiTable,
   PiTrophy
 } from 'react-icons/pi';
+
+export const metadata = createPageMetadata({
+  title: 'Open Chess Championship Simulator',
+  description:
+    'Explore deterministic parallel FIDE and chess.com championship seasons for the current top 128 chess players.',
+  path: '/',
+  keywords: ['top chess players', 'chess points race']
+});
 
 interface LandingPlayer {
   rank: number;
@@ -145,6 +154,47 @@ const principles = [
   }
 ];
 
+const faqItems = [
+  {
+    question: 'Is Open Chess Championship an official FIDE or chess.com event?',
+    answer:
+      'No. It is an independent open-source simulator that uses familiar competitive structures to imagine alternative chess calendars.'
+  },
+  {
+    question: 'Why is every season deterministic?',
+    answer:
+      'Deterministic seeds make every universe reproducible. Keeping the same seed replays the same season exactly, while changing it creates a complete alternate universe.'
+  },
+  {
+    question: 'Where does the player list come from?',
+    answer:
+      'The embedded roster contains the top 128 players from an archived 2700chess.com live-ratings snapshot dated 22 December 2026.'
+  },
+  {
+    question: 'How are championship race points awarded?',
+    answer:
+      'Majors use a 1,000/800/600/400/200/100 ladder for champion, runner-up, top four, top eight, top sixteen, and top thirty-two finishes. The combined Rapid and Blitz festival awards half value in each discipline.'
+  },
+  {
+    question: 'Do the FIDE and chess.com circuits affect each other?',
+    answer:
+      'No. They are parallel independent interpretations of the same season concept, each with its own race, qualification path, and champion.'
+  }
+];
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer
+    }
+  }))
+};
+
 function displayName(name: string) {
   const [surname, given] = name.split(', ');
   return given ? `${given} ${surname}` : name;
@@ -153,6 +203,10 @@ function displayName(name: string) {
 export default function HomePage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
+      />
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
@@ -403,9 +457,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-7xl px-4 py-12">
+        <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase">
+              Questions
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight">
+              Frequently asked questions.
+            </h2>
+            <p className="mt-3 text-sm">
+              Concise answers about provenance, determinism, points, and the
+              relationship between the two simulated circuits.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            {faqItems.map((item) => (
+              <details
+                key={item.question}
+                className="border-base-300 bg-base-100 rounded-3xl border p-5"
+              >
+                <summary className="cursor-pointer font-bold">
+                  {item.question}
+                </summary>
+                <p className="mt-3 text-sm">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-base-300 bg-base-100 border-t">
         <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-12 md:grid-cols-3">
-          <div className="rounded-3xl border border-base-300 p-5">
+          <div className="border-base-300 rounded-3xl border p-5">
             <PiCalendarBlank className="h-7 w-7" aria-hidden="true" />
             <h2 className="mt-3 font-bold">Current rules, compacted</h2>
             <p className="mt-2 text-sm">
@@ -415,7 +499,7 @@ export default function HomePage() {
               final eight.
             </p>
           </div>
-          <div className="rounded-3xl border border-base-300 p-5">
+          <div className="border-base-300 rounded-3xl border p-5">
             <PiClock className="h-7 w-7" aria-hidden="true" />
             <h2 className="mt-3 font-bold">Rating-aware results</h2>
             <p className="mt-2 text-sm">
@@ -424,7 +508,7 @@ export default function HomePage() {
               variance.
             </p>
           </div>
-          <div className="rounded-3xl border border-base-300 p-5">
+          <div className="border-base-300 rounded-3xl border p-5">
             <PiMedal className="h-7 w-7" aria-hidden="true" />
             <h2 className="mt-3 font-bold">No hidden randomness</h2>
             <p className="mt-2 text-sm">

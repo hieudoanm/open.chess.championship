@@ -37,6 +37,14 @@ fi
 
 for svg_path in "${svg_files[@]}"; do
     name="$(basename "$svg_path" .svg)"
+    if [[ -n "${SVG_FILTER:-}" && "$name" != "$SVG_FILTER" ]]; then
+        continue
+    fi
+    # The social card has fixed 1200×630 Open Graph dimensions; render it
+    # only when explicitly selected instead of at square icon sizes.
+    if [[ "$name" == "og" && "${SVG_FILTER:-}" != "og" ]]; then
+        continue
+    fi
     for size in "${SIZES[@]}"; do
         [[ "$size" =~ ^[1-9][0-9]*$ ]] || {
             printf 'error: invalid size %s\n' "$size" >&2
@@ -44,7 +52,7 @@ for svg_path in "${svg_files[@]}"; do
         }
         output="$OUTPUT_DIR/${name}-${size}.png"
         if [[ "$RENDERER" == "rsvg" ]]; then
-            rsvg-convert --width "$size" --height "$size" --output "$output" "$svg_path"
+            rsvg-convert --width "$size" --output "$output" "$svg_path"
         else
             magick -background none "$svg_path" -resize "${size}x${size}" "$output"
         fi

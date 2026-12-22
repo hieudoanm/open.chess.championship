@@ -66,7 +66,7 @@ export function BracketView({
         <div className="flex min-w-max items-start gap-4">
           {event.rounds.map((round) => (
             <section key={round.name} className="flex w-68 flex-col gap-3">
-              <h3 className="rounded-full bg-base-100 py-1 text-center text-sm font-black">
+              <h3 className="bg-base-100 rounded-full py-1 text-center text-sm font-black">
                 {round.label}
                 <span className="ml-2 font-normal">{round.matches.length}</span>
               </h3>
@@ -82,7 +82,7 @@ export function BracketView({
         </div>
       </div>
       <div className="border-base-300 bg-base-100 overflow-x-auto rounded-3xl border">
-        <table className="table table-sm">
+        <table className="table-sm table">
           <thead>
             <tr>
               <th>Place</th>
