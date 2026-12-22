@@ -2,7 +2,7 @@
   "name": "@open.chess.championship/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "open.chess.championship — deterministic chess season simulator",
+  "description": "open.chess.championship \u2014 deterministic chess season simulator",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -20,15 +20,24 @@
     "test": "cargo test --workspace && turbo run test",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "players:sync": "cd packages/data && python3 sync_players.py",
+    "players:sync": "pnpm --filter @open.chess.championship/data sync",
     "rust:check": "cargo check --workspace",
     "rust:fmt": "cargo fmt --all -- --check",
     "rust:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
-    "wasm": "./crates/chess-championship-wasm/scripts/build-wasm.sh"
+    "wasm": "./crates/chess-championship-wasm/scripts/build-wasm.sh",
+    "prepare": "husky || true"
   },
   "devDependencies": {
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "turbo": "2.11.17"
+    "turbo": "2.11.17",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write",
+    "**/*.rs": "rustfmt --edition 2021"
   }
 }

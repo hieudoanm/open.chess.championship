@@ -18,6 +18,8 @@ interface StandingsEvent {
   shortName: string;
   month: string;
   format: string;
+  timeControlLabel?: string;
+  venue?: string;
   rounds: { number: number; games: Game[] }[];
   standings: Standing[];
   placements: EventPlacement[];
@@ -31,12 +33,18 @@ export function StandingsGamesRounds({
   event,
   playersById,
   ratingKey,
-  showFidePoints
+  showFidePoints,
+  pointsLabel,
+  showStreaks,
+  showSwissTiebreaks = true
 }: {
   event: StandingsEvent;
   playersById: Map<number, Player>;
   ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
   showFidePoints: boolean;
+  pointsLabel?: string;
+  showStreaks?: boolean;
+  showSwissTiebreaks?: boolean;
 }) {
   const [active, setActive] = useState<Tab>('Standings');
   const [selectedRound, setSelectedRound] = useState(1);
@@ -64,6 +72,9 @@ export function StandingsGamesRounds({
           playersById={playersById}
           ratingKey={ratingKey}
           showFidePoints={showFidePoints}
+          pointsLabel={pointsLabel}
+          showStreaks={showStreaks}
+          showSwissTiebreaks={showSwissTiebreaks}
         />
       )}
       {active === 'Games' && (
@@ -81,13 +92,19 @@ export function StandingsEventView({
   playersById,
   ratingKey,
   eyebrow,
-  showFidePoints
+  showFidePoints,
+  pointsLabel,
+  showStreaks,
+  showSwissTiebreaks = true
 }: {
   event: StandingsEvent;
   playersById: Map<number, Player>;
   ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
   eyebrow: string;
   showFidePoints: boolean;
+  pointsLabel?: string;
+  showStreaks?: boolean;
+  showSwissTiebreaks?: boolean;
 }) {
   const gameCount = useMemo(
     () => event.rounds.reduce((count, entry) => count + entry.games.length, 0),
@@ -100,6 +117,8 @@ export function StandingsEventView({
         eyebrow={eyebrow}
         title={event.name}
         format={`${event.format} · ${gameCount} simulated games`}
+        venue={event.venue}
+        timeControlLabel={event.timeControlLabel}
         championId={event.championPlayerId}
         playersById={playersById}
       />
@@ -108,6 +127,9 @@ export function StandingsEventView({
         playersById={playersById}
         ratingKey={ratingKey}
         showFidePoints={showFidePoints}
+        pointsLabel={pointsLabel}
+        showStreaks={showStreaks}
+        showSwissTiebreaks={showSwissTiebreaks}
       />
     </>
   );

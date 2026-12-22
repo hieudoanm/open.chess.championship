@@ -1,0 +1,11 @@
+{
+  "name": "@open.chess.championship/data",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "uv run python -c \"import compileall; raise SystemExit(not compileall.compile_dir('.', quiet=1, force=True))\"",
+    "lint": "uv run ruff check . && uv run ruff format --check .",
+    "format": "uv run ruff check --fix . && uv run ruff format .",
+    "sync": "uv run python sync_players.py"
+  }
+}

@@ -5,7 +5,7 @@ pub fn rating_for(player: &Player, time_control: TimeControl) -> f64 {
     match time_control {
         TimeControl::Classical => player.classical_rating,
         TimeControl::Rapid => player.rapid_rating,
-        TimeControl::Blitz | TimeControl::Armageddon => player.blitz_rating,
+        TimeControl::Blitz | TimeControl::Bullet | TimeControl::Armageddon => player.blitz_rating,
     }
 }
 
@@ -15,6 +15,7 @@ fn draw_base(time_control: TimeControl, chess960: bool) -> f64 {
         TimeControl::Classical => 0.58,
         TimeControl::Rapid => 0.34,
         TimeControl::Blitz => 0.23,
+        TimeControl::Bullet => 0.15,
         TimeControl::Armageddon => 0.08,
     }
 }
@@ -23,7 +24,8 @@ fn volatility(time_control: TimeControl, chess960: bool) -> f64 {
     let base = match time_control {
         TimeControl::Classical => 58.0,
         TimeControl::Rapid => 48.0,
-        TimeControl::Blitz | TimeControl::Armageddon => 40.0,
+        TimeControl::Blitz => 40.0,
+        TimeControl::Bullet | TimeControl::Armageddon => 32.0,
     };
     if chess960 {
         base + 18.0

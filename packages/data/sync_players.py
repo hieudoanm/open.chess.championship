@@ -102,8 +102,14 @@ def normalize(item: dict[str, Any], rank: int) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", type=Path, help="read a previously downloaded endpoint JSON file")
-    parser.add_argument("--live-save", action="store_true", help="capture the current endpoint through the Wayback Machine")
+    parser.add_argument(
+        "--input", type=Path, help="read a previously downloaded endpoint JSON file"
+    )
+    parser.add_argument(
+        "--live-save",
+        action="store_true",
+        help="capture the current endpoint through the Wayback Machine",
+    )
     args = parser.parse_args()
 
     if args.input:

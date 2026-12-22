@@ -9,3 +9,4 @@ crates/chess-championship-wasm/pkg-node/
 __pycache__/
 
 *.tsbuildinfo
+.venv/

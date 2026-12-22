@@ -1,0 +1,17 @@
+[project]
+name = "open-chess-championship-data"
+version = "0.0.1"
+description = "2700chess.com/Wayback player-data extraction for open.chess.championship"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff==0.17.8"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

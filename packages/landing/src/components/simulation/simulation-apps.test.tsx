@@ -1,9 +1,13 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { initializeTestWasm } from '@/test/wasm';
+import ChesscomSeasonHub from './ChesscomSeasonHub';
+import ChesscomStandingsEventApp from './ChesscomStandingsEventApp';
+import EsportsWorldCupApp from './EsportsWorldCupApp';
 import KnockoutEventApp from './KnockoutEventApp';
 import RapidBlitzApp from './RapidBlitzApp';
 import SeasonHub from './SeasonHub';
+import SpeedChessApp from './SpeedChessApp';
 
 beforeAll(async () => {
   await initializeTestWasm();
@@ -55,5 +59,61 @@ describe('simulation applications', () => {
     expect(screen.getByText('Bracket round')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: 'Rounds' }));
     expect(screen.getByText(/Semi-finals/)).toBeTruthy();
+  });
+
+  it('renders the chess.com season race and event links', async () => {
+    render(<ChesscomSeasonHub />);
+    expect(
+      await screen.findByRole('heading', { name: 'chess.com speed race' })
+    ).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Bullet Brawl/ })).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: /Esports World Cup/ })
+    ).toBeTruthy();
+    expect(screen.getByText(/Tie-break: blitz rating/)).toBeTruthy();
+  });
+
+  it('renders Bullet Brawl arena standings with streak information', async () => {
+    render(
+      <ChesscomStandingsEventApp
+        eventKey="bulletBrawl"
+        eyebrow="January · full-value speed major"
+        ratingKey="blitzRating"
+        showStreaks
+      />
+    );
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Chess.com Bullet Brawl Grand Slam'
+      })
+    ).toBeTruthy();
+    expect(screen.getByText('Streak')).toBeTruthy();
+    expect(screen.getByText(/Host · Chess.com online arena/)).toBeTruthy();
+    expect(screen.getByText(/Clock · 1\+0 bullet/)).toBeTruthy();
+  });
+
+  it('renders the Esports World Cup groups and playoff', async () => {
+    render(<EsportsWorldCupApp />);
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Chess.com Esports World Cup'
+      })
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Bracket' }));
+    expect(screen.getByText('Group A')).toBeTruthy();
+    expect(screen.getByText('Playoff bracket')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Games' }));
+    expect(screen.getByText('Bracket round')).toBeTruthy();
+  });
+
+  it('renders the Speed Chess Championship knockout', async () => {
+    render(<SpeedChessApp />);
+    expect(
+      await screen.findByRole('heading', { name: 'Speed Chess Championship' })
+    ).toBeTruthy();
+    expect(screen.getByText('Quarter-finals')).toBeTruthy();
+    expect(screen.getByText(/2 games 10\+0/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Games' }));
+    expect(screen.getByText('Bracket round')).toBeTruthy();
   });
 });

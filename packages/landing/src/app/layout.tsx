@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     'World Cup',
     'Chess960',
     'World Championship',
+    'chess.com',
+    'Speed Chess Championship',
     'simulator',
     'WebAssembly'
   ],

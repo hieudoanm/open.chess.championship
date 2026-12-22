@@ -4,6 +4,7 @@ use crate::types::{
     EventPlacement, GameResult, Player, Standing, SwissEvent, SwissRound, TimeControl,
 };
 use std::cmp::Ordering;
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SwissTiebreakOrder {
@@ -19,6 +20,8 @@ pub struct SwissConfig {
     pub month: String,
     pub format: String,
     pub time_control: TimeControl,
+    pub time_control_label: String,
+    pub venue: String,
     pub rounds: u32,
     pub points_scale: f64,
     pub chess960: bool,
@@ -33,6 +36,7 @@ struct PlayerState {
     results: Vec<f64>,
     white_games: u32,
     black_games: u32,
+    in_progress: bool,
 }
 
 pub fn achievement_points(place: u32, scale: f64) -> f64 {
@@ -277,6 +281,7 @@ pub fn simulate_swiss_event(players: &[Player], seed: &str, config: SwissConfig)
             results: Vec::new(),
             white_games: 0,
             black_games: 0,
+            in_progress: false,
         })
         .collect();
     let mut rounds = Vec::new();
@@ -338,6 +343,8 @@ pub fn simulate_swiss_event(players: &[Player], seed: &str, config: SwissConfig)
         month: config.month,
         format: config.format,
         time_control: config.time_control,
+        time_control_label: config.time_control_label,
+        venue: config.venue,
         player_ids: players.iter().map(|player| player.fide_id).collect(),
         rounds,
         standings,
@@ -435,6 +442,7 @@ fn swiss_standings(
             buchholz,
             average_opponent_rating,
             sonneborn_berger,
+            longest_win_streak: 0,
         });
     }
     rows.sort_by(|a, b| {
@@ -469,4 +477,336 @@ fn swiss_standings(
 
 pub fn deterministic_noise_id(seed: &str, label: &str) -> u64 {
     create_rng(&format!("{seed}:{label}")).next_u64()
+}
+
+#[derive(Debug)]
+struct ScheduledArenaGame {
+    white_index: usize,
+    black_index: usize,
+    white_score: f64,
+    black_score: f64,
+    start_second: u32,
+    end_second: u32,
+    game: crate::types::Game,
+}
+
+fn record_arena_result(state: &mut PlayerState, score: f64) {
+    state.results.push(score);
+    let arena_points = if score == 1.0 {
+        let streak = state
+            .results
+            .iter()
+            .rev()
+            .take_while(|&&result| result == 1.0)
+            .count() as u32;
+        match streak {
+            1 => 2.0,
+            2 => 3.0,
+            _ => 4.0,
+        }
+    } else {
+        score
+    };
+    state.points += arena_points;
+}
+
+fn pair_available_arena_players(
+    available: &[usize],
+    states: &[PlayerState],
+    players: &[Player],
+    seed: &str,
+    now: u32,
+) -> Vec<(usize, usize)> {
+    let mut order = available.to_vec();
+    if now == 0 {
+        order.sort_by_key(|&index| {
+            hash_string(&format!("{seed}:arena-initial:{}", players[index].fide_id))
+        });
+    } else {
+        order.sort_by(|&a, &b| {
+            states[b]
+                .points
+                .total_cmp(&states[a].points)
+                .then_with(|| {
+                    let hash_a =
+                        hash_string(&format!("{seed}:arena-order:{now}:{}", players[a].fide_id));
+                    let hash_b =
+                        hash_string(&format!("{seed}:arena-order:{now}:{}", players[b].fide_id));
+                    hash_a.cmp(&hash_b)
+                })
+                .then_with(|| players[a].rank.cmp(&players[b].rank))
+        });
+    }
+
+    let mut pairs = Vec::new();
+    while order.len() >= 2 {
+        let first = order.remove(0);
+        let (candidate_position, _) = order
+            .iter()
+            .enumerate()
+            .map(|(position, &candidate)| {
+                let score_penalty =
+                    ((states[first].points - states[candidate].points).abs() * 1000.0) as u64;
+                let recent_games = states[first]
+                    .opponents
+                    .iter()
+                    .rev()
+                    .take(3)
+                    .collect::<Vec<_>>();
+                let rematch_penalty = if recent_games.first() == Some(&&candidate) {
+                    100_000
+                } else if recent_games.contains(&&candidate) {
+                    20_000
+                } else {
+                    0
+                };
+                let rating_penalty = (rating_for(&players[first], TimeControl::Bullet)
+                    - rating_for(&players[candidate], TimeControl::Bullet))
+                .abs() as u64;
+                let deterministic_tiebreak = hash_string(&format!(
+                    "{seed}:arena-candidate:{now}:{}:{}",
+                    players[first].fide_id, players[candidate].fide_id
+                )) % 1000;
+                (
+                    position,
+                    score_penalty + rematch_penalty + rating_penalty + deterministic_tiebreak,
+                )
+            })
+            .min_by_key(|&(_, penalty)| penalty)
+            .expect("at least one arena candidate");
+        let second = order.remove(candidate_position);
+        pairs.push(choose_colors(first, second, states, seed, now / 120 + 1));
+    }
+    pairs
+}
+
+fn arena_duration_seconds(seed: &str, game_id: &str, result: GameResult) -> u32 {
+    let hash = hash_string(&format!("{seed}:{game_id}:duration"));
+    if result == GameResult::Draw {
+        70 + (hash % 46) as u32
+    } else {
+        45 + (hash % 51) as u32
+    }
+}
+
+pub fn simulate_arena_event(players: &[Player], seed: &str, config: SwissConfig) -> SwissEvent {
+    assert_eq!(
+        players.len() % 2,
+        0,
+        "arena simulations require an even field"
+    );
+    let mut states: Vec<PlayerState> = players
+        .iter()
+        .enumerate()
+        .map(|(index, _)| PlayerState {
+            index,
+            points: 0.0,
+            opponents: Vec::new(),
+            results: Vec::new(),
+            white_games: 0,
+            black_games: 0,
+            in_progress: false,
+        })
+        .collect();
+    let pairing_seed = format!("{seed}:{}", config.id);
+    // The real arena lasts two hours. Each configured round represents a
+    // two-minute display bucket; games themselves start continuously.
+    let arena_seconds = config.rounds * 120;
+    let max_game_seconds = 115;
+    let start_cutoff = arena_seconds.saturating_sub(max_game_seconds);
+    let mut now = 0u32;
+    let mut game_sequence = 0u32;
+    let mut scheduled: Vec<ScheduledArenaGame> = Vec::new();
+    let mut completed: Vec<(u32, crate::types::Game)> = Vec::new();
+
+    loop {
+        scheduled.sort_by(|a, b| {
+            a.end_second
+                .cmp(&b.end_second)
+                .then_with(|| a.game.id.cmp(&b.game.id))
+        });
+        while scheduled.first().is_some_and(|game| game.end_second <= now) {
+            let finished = scheduled.remove(0);
+            states[finished.white_index].in_progress = false;
+            states[finished.black_index].in_progress = false;
+            record_arena_result(&mut states[finished.white_index], finished.white_score);
+            record_arena_result(&mut states[finished.black_index], finished.black_score);
+            states[finished.white_index]
+                .opponents
+                .push(finished.black_index);
+            states[finished.black_index]
+                .opponents
+                .push(finished.white_index);
+            states[finished.white_index].white_games += 1;
+            states[finished.black_index].black_games += 1;
+            completed.push((finished.start_second, finished.game));
+        }
+
+        if now < start_cutoff {
+            let available = states
+                .iter()
+                .filter(|state| !state.in_progress)
+                .map(|state| state.index)
+                .collect::<Vec<_>>();
+            for (white_index, black_index) in
+                pair_available_arena_players(&available, &states, players, &pairing_seed, now)
+            {
+                game_sequence += 1;
+                let game_id = format!("{}-continuous-g{}", config.id, game_sequence);
+                let white = &players[white_index];
+                let black = &players[black_index];
+                let display_round = now / 120 + 1;
+                let game = simulate_game(
+                    white,
+                    black,
+                    seed,
+                    &game_id,
+                    &format!(
+                        "Arena {:02}:{:02} · Game {game_sequence}",
+                        now / 60,
+                        now % 60
+                    ),
+                    "Arena",
+                    display_round,
+                    game_sequence,
+                    config.time_control,
+                    false,
+                    Some("Continuous score-based arena pairing".to_string()),
+                );
+                let duration = arena_duration_seconds(seed, &game_id, game.result);
+                let (white_score, black_score, _) = result_parts(game.result);
+                states[white_index].in_progress = true;
+                states[black_index].in_progress = true;
+                scheduled.push(ScheduledArenaGame {
+                    white_index,
+                    black_index,
+                    white_score,
+                    black_score,
+                    start_second: now,
+                    end_second: now + duration,
+                    game,
+                });
+            }
+        }
+
+        if scheduled.is_empty() {
+            break;
+        }
+        now = scheduled
+            .iter()
+            .map(|game| game.end_second)
+            .min()
+            .expect("scheduled games exist");
+    }
+
+    completed.sort_by(|(start_a, game_a), (start_b, game_b)| {
+        start_a.cmp(start_b).then_with(|| game_a.id.cmp(&game_b.id))
+    });
+    let mut buckets: BTreeMap<u32, Vec<(u32, crate::types::Game)>> = BTreeMap::new();
+    for (start_second, game) in completed {
+        buckets
+            .entry(start_second / 120 + 1)
+            .or_default()
+            .push((start_second, game));
+    }
+    let mut rounds = Vec::new();
+    for (number, bucket) in buckets {
+        let mut games = Vec::new();
+        for (game_number, (start_second, mut game)) in bucket.into_iter().enumerate() {
+            game.round_number = number;
+            game.game_number = game_number as u32 + 1;
+            game.label = format!(
+                "Arena {:02}:{:02} · Game {}",
+                start_second / 60,
+                start_second % 60,
+                game.game_number
+            );
+            games.push(game);
+        }
+        rounds.push(SwissRound { number, games });
+    }
+
+    let mut rows = states
+        .iter()
+        .map(|state| {
+            let index = state.index;
+            let mut wins = 0;
+            let mut draws = 0;
+            let mut losses = 0;
+            let mut longest_streak = 0u32;
+            let mut current_streak = 0u32;
+            for &score in &state.results {
+                if score == 1.0 {
+                    wins += 1;
+                    current_streak += 1;
+                    longest_streak = longest_streak.max(current_streak);
+                } else {
+                    current_streak = 0;
+                    if score == 0.5 {
+                        draws += 1;
+                    } else {
+                        losses += 1;
+                    }
+                }
+            }
+            Standing {
+                rank: 0,
+                player_id: players[index].fide_id,
+                points: state.points,
+                wins,
+                draws,
+                losses,
+                games: state.results.len() as u32,
+                buchholz_cut1: 0.0,
+                buchholz: 0.0,
+                average_opponent_rating: 0.0,
+                sonneborn_berger: 0.0,
+                longest_win_streak: longest_streak,
+            }
+        })
+        .collect::<Vec<_>>();
+    rows.sort_by(|a, b| {
+        let rating = |player_id: u32| {
+            players
+                .iter()
+                .find(|player| player.fide_id == player_id)
+                .map(|player| player.blitz_rating)
+                .unwrap_or(0.0)
+        };
+        b.points
+            .total_cmp(&a.points)
+            .then_with(|| b.longest_win_streak.cmp(&a.longest_win_streak))
+            .then_with(|| b.wins.cmp(&a.wins))
+            .then_with(|| a.losses.cmp(&b.losses))
+            .then_with(|| rating(b.player_id).total_cmp(&rating(a.player_id)))
+            .then_with(|| a.player_id.cmp(&b.player_id))
+    });
+    for (index, row) in rows.iter_mut().enumerate() {
+        row.rank = index as u32 + 1;
+    }
+    let placements = rows
+        .iter()
+        .map(|standing| EventPlacement {
+            player_id: standing.player_id,
+            place: standing.rank,
+            points: achievement_points(standing.rank, config.points_scale),
+        })
+        .collect::<Vec<_>>();
+    let champion_player_id = rows[0].player_id;
+
+    SwissEvent {
+        id: config.id,
+        name: config.name,
+        short_name: config.short_name,
+        month: config.month,
+        format: config.format,
+        time_control: config.time_control,
+        time_control_label: config.time_control_label,
+        venue: config.venue,
+        player_ids: players.iter().map(|player| player.fide_id).collect(),
+        rounds,
+        standings: rows,
+        placements,
+        champion_player_id,
+    }
 }

@@ -30,6 +30,8 @@ pub enum TimeControl {
     Rapid,
     #[serde(rename = "BLITZ")]
     Blitz,
+    #[serde(rename = "BULLET")]
+    Bullet,
     #[serde(rename = "ARMAGEDDON")]
     Armageddon,
 }
@@ -89,6 +91,7 @@ pub struct Standing {
     pub buchholz: f64,
     pub average_opponent_rating: f64,
     pub sonneborn_berger: f64,
+    pub longest_win_streak: u32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -115,6 +118,8 @@ pub struct SwissEvent {
     pub month: String,
     pub format: String,
     pub time_control: TimeControl,
+    pub time_control_label: String,
+    pub venue: String,
     pub player_ids: Vec<u32>,
     pub rounds: Vec<SwissRound>,
     pub standings: Vec<Standing>,
@@ -155,6 +160,8 @@ pub struct KnockoutEvent {
     pub short_name: String,
     pub month: String,
     pub format: String,
+    pub time_control_label: String,
+    pub venue: String,
     pub player_ids: Vec<u32>,
     pub rounds: Vec<KnockoutRound>,
     pub placements: Vec<EventPlacement>,
@@ -169,6 +176,8 @@ pub struct RapidBlitzEvent {
     pub short_name: String,
     pub month: String,
     pub format: String,
+    pub time_control_label: String,
+    pub venue: String,
     pub rapid: SwissEvent,
     pub blitz_swiss: SwissEvent,
     pub blitz_knockout: KnockoutEvent,
@@ -189,6 +198,8 @@ pub struct RoundRobinEvent {
     pub short_name: String,
     pub month: String,
     pub format: String,
+    pub time_control_label: String,
+    pub venue: String,
     pub player_ids: Vec<u32>,
     pub rounds: Vec<RoundRobinRound>,
     pub standings: Vec<Standing>,
@@ -220,6 +231,75 @@ pub struct RaceRow {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct HostBid {
+    pub city: String,
+    pub amount_millions: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EsportsGroup {
+    pub name: String,
+    pub player_ids: Vec<u32>,
+    pub matches: Vec<KnockoutMatch>,
+    pub advancing_player_ids: Vec<u32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EsportsWorldCupEvent {
+    pub id: String,
+    pub name: String,
+    pub short_name: String,
+    pub month: String,
+    pub format: String,
+    pub time_control_label: String,
+    pub venue: String,
+    pub player_ids: Vec<u32>,
+    pub groups: Vec<EsportsGroup>,
+    pub playoff_rounds: Vec<KnockoutRound>,
+    pub placements: Vec<EventPlacement>,
+    pub champion_player_id: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChesscomPointBreakdown {
+    pub bullet_brawl: f64,
+    pub titled_tuesday: f64,
+    pub esports_world_cup: f64,
+    pub open_rapid: f64,
+    pub total: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChesscomRaceRow {
+    pub rank: u32,
+    pub player_id: u32,
+    pub breakdown: ChesscomPointBreakdown,
+    pub qualified: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub championship_place: Option<u32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChesscomSeason {
+    pub seed: String,
+    pub metadata: RankingMetadata,
+    pub players: Vec<Player>,
+    pub bullet_brawl: SwissEvent,
+    pub titled_tuesday: SwissEvent,
+    pub esports_world_cup: EsportsWorldCupEvent,
+    pub open_rapid: SwissEvent,
+    pub speed_chess: KnockoutEvent,
+    pub race: Vec<ChesscomRaceRow>,
+    pub champion_player_id: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Season {
     pub seed: String,
     pub metadata: RankingMetadata,
@@ -231,4 +311,6 @@ pub struct Season {
     pub championship: RoundRobinEvent,
     pub race: Vec<RaceRow>,
     pub champion_player_id: u32,
+    pub championship_host_city: String,
+    pub championship_host_bids: Vec<HostBid>,
 }

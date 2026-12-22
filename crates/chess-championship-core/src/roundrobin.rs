@@ -3,6 +3,15 @@ use crate::types::{
     EventPlacement, Player, RoundRobinEvent, RoundRobinRound, Standing, TimeControl,
 };
 
+pub struct RoundRobinConfig {
+    pub id: String,
+    pub name: String,
+    pub short_name: String,
+    pub month: String,
+    pub time_control_label: String,
+    pub venue: String,
+}
+
 fn circle_pairings(player_count: usize) -> Vec<Vec<(usize, usize)>> {
     let mut players: Vec<usize> = (0..player_count).collect();
     let mut rounds = Vec::new();
@@ -58,10 +67,7 @@ fn head_to_head_ordering(
 pub fn simulate_round_robin_event(
     players: &[Player],
     seed: &str,
-    id: &str,
-    name: &str,
-    short_name: &str,
-    month: &str,
+    config: RoundRobinConfig,
 ) -> RoundRobinEvent {
     assert_eq!(
         players.len(),
@@ -87,7 +93,7 @@ pub fn simulate_round_robin_event(
                     (*second_index, *first_index)
                 };
                 let game_number = game_index as u32 + 1;
-                let game_id = format!("{id}-r{round_number}-g{game_number}");
+                let game_id = format!("{}-r{round_number}-g{game_number}", config.id);
                 let game = simulate_game(
                     &players[white_index],
                     &players[black_index],
@@ -154,6 +160,7 @@ pub fn simulate_round_robin_event(
                 buchholz: 0.0,
                 average_opponent_rating: 0.0,
                 sonneborn_berger,
+                longest_win_streak: 0,
             }
         })
         .collect::<Vec<_>>();
@@ -190,11 +197,13 @@ pub fn simulate_round_robin_event(
         .collect::<Vec<_>>();
 
     RoundRobinEvent {
-        id: id.to_string(),
-        name: name.to_string(),
-        short_name: short_name.to_string(),
-        month: month.to_string(),
+        id: config.id,
+        name: config.name,
+        short_name: config.short_name,
+        month: config.month,
         format: "Eight-player double round robin · 14 rounds".to_string(),
+        time_control_label: config.time_control_label,
+        venue: config.venue,
         player_ids: players.iter().map(|player| player.fide_id).collect(),
         rounds,
         standings: rows.clone(),

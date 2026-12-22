@@ -1,4 +1,6 @@
+pub mod chesscom;
 pub mod data;
+pub mod esports;
 pub mod knockout;
 pub mod matchsim;
 pub mod random;

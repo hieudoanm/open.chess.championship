@@ -11,6 +11,7 @@ use std::collections::{BTreeMap, HashMap};
 pub enum KnockoutKind {
     WorldCup,
     BlitzFinal,
+    SpeedChess,
 }
 
 #[derive(Debug, Clone)]
@@ -20,12 +21,14 @@ pub struct KnockoutConfig {
     pub short_name: String,
     pub month: String,
     pub format: String,
+    pub time_control_label: String,
+    pub venue: String,
     pub kind: KnockoutKind,
     pub third_place: bool,
     pub points_scale: f64,
 }
 
-fn seed_order(size: usize) -> Vec<usize> {
+pub(crate) fn seed_order(size: usize) -> Vec<usize> {
     let mut order = vec![1usize, 2usize];
     while order.len() < size {
         let next_size = order.len() * 2;
@@ -52,7 +55,7 @@ fn round_name(player_count: usize) -> String {
     }
 }
 
-fn add_scored_game(
+pub(crate) fn add_scored_game(
     games: &mut Vec<Game>,
     game: Game,
     first_player_id: u32,
@@ -70,7 +73,7 @@ fn add_scored_game(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn timed_game(
+pub(crate) fn timed_game(
     white: &Player,
     black: &Player,
     seed: &str,
@@ -367,6 +370,100 @@ fn play_blitz_match(
     )
 }
 
+fn play_speed_chess_match(
+    first: &Player,
+    second: &Player,
+    seed: &str,
+    match_id: &str,
+    round_number: u32,
+) -> (Vec<Game>, f64, f64, u32, String) {
+    let mut games = Vec::new();
+    let mut first_score = 0.0;
+    let mut second_score = 0.0;
+    let mut game_number = 1u32;
+    let segments = [
+        (2u32, TimeControl::Rapid, "10+0", "Rapid segment"),
+        (4u32, TimeControl::Blitz, "3+0", "Blitz segment"),
+        (8u32, TimeControl::Bullet, "1+0", "Bullet segment"),
+    ];
+
+    for (segment_games, time_control, clock, segment_name) in segments {
+        for segment_game in 1..=segment_games {
+            let (white, black) = if game_number % 2 == 1 {
+                (first, second)
+            } else {
+                (second, first)
+            };
+            let game = timed_game(
+                white,
+                black,
+                seed,
+                match_id,
+                &format!("g{game_number}"),
+                &format!("{segment_name} · {clock} game {segment_game}"),
+                round_number,
+                game_number,
+                time_control,
+                Some("Fixed-length Speed Chess segment".to_string()),
+            );
+            add_scored_game(
+                &mut games,
+                game,
+                first.fide_id,
+                &mut first_score,
+                &mut second_score,
+            );
+            game_number += 1;
+        }
+    }
+
+    if first_score != second_score {
+        return (
+            games,
+            first_score,
+            second_score,
+            winner_id(first, second, first_score, second_score),
+            "After 14 segment games".to_string(),
+        );
+    }
+
+    let first_is_white = hash_string(&format!("{seed}:{match_id}:speed-armageddon")) & 1 == 0;
+    let (white, black) = if first_is_white {
+        (first, second)
+    } else {
+        (second, first)
+    };
+    let game = timed_game(
+        white,
+        black,
+        seed,
+        match_id,
+        "armageddon",
+        "Armageddon tie-break",
+        round_number,
+        game_number,
+        TimeControl::Armageddon,
+        Some("Single armageddon game · Black wins draw odds".to_string()),
+    );
+    let winner = match game.result {
+        GameResult::WhiteWin => white.fide_id,
+        GameResult::BlackWin | GameResult::Draw => black.fide_id,
+    };
+    if winner == first.fide_id {
+        first_score += 1.0;
+    } else {
+        second_score += 1.0;
+    }
+    games.push(game);
+    (
+        games,
+        first_score,
+        second_score,
+        winner,
+        "Armageddon".to_string(),
+    )
+}
+
 pub fn simulate_knockout_event(
     players: &[Player],
     seed: &str,
@@ -414,6 +511,9 @@ pub fn simulate_knockout_event(
                 KnockoutKind::BlitzFinal => {
                     play_blitz_match(first, second, seed, &match_id, game_round_number)
                 }
+                KnockoutKind::SpeedChess => {
+                    play_speed_chess_match(first, second, seed, &match_id, game_round_number)
+                }
             };
             let loser = if winner == first.fide_id {
                 second.fide_id
@@ -460,6 +560,7 @@ pub fn simulate_knockout_event(
         let (games, first_score, second_score, winner, decided_at) = match config.kind {
             KnockoutKind::WorldCup => play_world_cup_match(first, second, seed, &match_id, 98),
             KnockoutKind::BlitzFinal => play_blitz_match(first, second, seed, &match_id, 98),
+            KnockoutKind::SpeedChess => play_speed_chess_match(first, second, seed, &match_id, 98),
         };
         let loser = if winner == first.fide_id {
             second.fide_id
@@ -531,6 +632,8 @@ pub fn simulate_knockout_event(
         short_name: config.short_name,
         month: config.month,
         format: config.format,
+        time_control_label: config.time_control_label,
+        venue: config.venue,
         player_ids: players.iter().map(|player| player.fide_id).collect(),
         rounds,
         placements,

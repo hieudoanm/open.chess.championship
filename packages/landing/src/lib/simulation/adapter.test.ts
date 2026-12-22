@@ -1,6 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initializeTestWasm } from '@/test/wasm';
-import { players, rankingMetadata, simulateSeason } from './index';
+import {
+  players,
+  rankingMetadata,
+  simulateChesscomSeason,
+  simulateSeason
+} from './index';
 
 beforeAll(async () => {
   await initializeTestWasm();
@@ -18,7 +23,7 @@ describe('chess championship WASM adapter', () => {
     });
   });
 
-  it('simulates every season event deterministically', () => {
+  it('simulates every FIDE season event deterministically', () => {
     const first = simulateSeason('adapter-test');
     const second = simulateSeason('adapter-test');
     expect(first).toEqual(second);
@@ -32,6 +37,10 @@ describe('chess championship WASM adapter', () => {
     expect(first.championship.rounds).toHaveLength(14);
     expect(first.race.filter((row) => row.qualified)).toHaveLength(8);
     expect(first.championPlayerId).toBe(first.championship.championPlayerId);
+    expect(first.championship.venue).toBe(first.championshipHostCity);
+    expect(first.championshipHostBids).toHaveLength(4);
+    expect(first.grandSwiss.timeControlLabel).toContain('100 min');
+    expect(first.rapidBlitz.venue).toBe('Moscow');
   });
 
   it('uses half-value achievement points only for Rapid and Blitz', () => {
@@ -46,5 +55,49 @@ describe('chess championship WASM adapter', () => {
         (placement) => placement.place === 32
       )?.points
     ).toBe(50);
+  });
+
+  it('simulates the chess.com season deterministically', () => {
+    const first = simulateChesscomSeason('adapter-chesscom-test');
+    const second = simulateChesscomSeason('adapter-chesscom-test');
+    expect(first).toEqual(second);
+
+    expect(first.bulletBrawl.rounds.length).toBeGreaterThanOrEqual(55);
+    expect(first.bulletBrawl.rounds.length).toBeLessThanOrEqual(60);
+    expect(
+      first.bulletBrawl.rounds.reduce(
+        (count, round) => count + round.games.length,
+        0
+      )
+    ).toBeGreaterThan(5000);
+    expect(
+      Math.min(...first.bulletBrawl.standings.map((row) => row.games))
+    ).not.toBe(
+      Math.max(...first.bulletBrawl.standings.map((row) => row.games))
+    );
+    expect(first.bulletBrawl.timeControl).toBe('BULLET');
+    expect(first.titledTuesday.rounds).toHaveLength(11);
+    expect(first.esportsWorldCup.playerIds).toHaveLength(16);
+    expect(first.esportsWorldCup.groups).toHaveLength(4);
+    expect(first.esportsWorldCup.playoffRounds).toHaveLength(4);
+    expect(first.openRapid.rounds).toHaveLength(9);
+    expect(first.speedChess.playerIds).toHaveLength(8);
+    expect(first.speedChess.rounds).toHaveLength(3);
+    expect(first.race.filter((row) => row.qualified)).toHaveLength(8);
+    expect(first.championPlayerId).toBe(first.speedChess.championPlayerId);
+
+    for (const round of first.speedChess.rounds) {
+      for (const match of round.matches) {
+        expect(
+          match.games.filter((game) => game.timeControl === 'RAPID')
+        ).toHaveLength(2);
+        expect(
+          match.games.filter((game) => game.timeControl === 'BLITZ')
+        ).toHaveLength(4);
+        expect(
+          match.games.filter((game) => game.timeControl === 'BULLET')
+        ).toHaveLength(8);
+      }
+    }
   });
 });

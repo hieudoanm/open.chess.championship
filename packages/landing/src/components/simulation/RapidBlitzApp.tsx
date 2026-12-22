@@ -154,6 +154,8 @@ function RapidBlitzView({
         eyebrow="February · half-value double championship"
         title={event.name}
         format={`${event.format} · Rapid ${event.rapid.rounds.length} rounds · Blitz ${event.blitzSwiss.rounds.length} rounds plus knockout`}
+        venue={event.venue}
+        timeControlLabel={event.timeControlLabel}
         championId={event.blitzKnockout.championPlayerId}
         championLabel={`Rapid: ${displayName(playersById.get(event.rapid.championPlayerId)?.name ?? '')} · Blitz: ${displayName(playersById.get(event.blitzKnockout.championPlayerId)?.name ?? '')}`}
         playersById={playersById}

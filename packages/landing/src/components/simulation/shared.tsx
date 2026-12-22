@@ -4,10 +4,11 @@ import type {
   Game,
   Player,
   Season,
+  ChesscomSeason,
   Standing,
   EventPlacement
 } from '@/lib/simulation';
-import { useSeason } from '@/lib/simulation/useSeason';
+import { useChesscomSeason, useSeason } from '@/lib/simulation/useSeason';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
@@ -19,8 +20,8 @@ import {
   PiTrophy
 } from 'react-icons/pi';
 
-export interface SeasonContext {
-  season: Season;
+export interface SeasonContext<TSeason = Season> {
+  season: TSeason;
   playersById: Map<number, Player>;
 }
 
@@ -56,16 +57,38 @@ export function resultSymbol(result: Game['result']) {
   return result;
 }
 
-function SeasonControls({
+interface SimulationSeasonShape {
+  seed: string;
+  metadata: {
+    snapshotDate: string;
+  };
+  players: Player[];
+}
+
+interface SimulationHookResult<TSeason> {
+  wasmReady: boolean;
+  season: TSeason | null;
+  playersById: Map<number, Player>;
+  seed: string;
+  setSeed: (seed: string) => void;
+  randomize: () => void;
+  error: string | null;
+}
+
+function SeasonControls<TSeason extends SimulationSeasonShape>({
   seed,
   setSeed,
   randomize,
-  season
+  season,
+  hubHref,
+  exportPrefix
 }: {
   seed: string;
   setSeed: (seed: string) => void;
   randomize: () => void;
-  season: Season;
+  season: TSeason;
+  hubHref: string;
+  exportPrefix: string;
 }) {
   const [draft, setDraft] = useState(seed);
 
@@ -76,7 +99,7 @@ function SeasonControls({
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `chess-season-${season.seed}.json`;
+    anchor.download = `${exportPrefix}-${season.seed}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   };
@@ -84,7 +107,7 @@ function SeasonControls({
   return (
     <section className="border-base-300 bg-base-100 rounded-3xl border p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Link href="/simulation" className="btn btn-ghost btn-sm">
+        <Link href={hubHref} className="btn btn-ghost btn-sm">
           Season hub
         </Link>
         <label className="flex items-center gap-2 text-xs font-semibold">
@@ -125,12 +148,18 @@ function SeasonControls({
   );
 }
 
-export function SeasonShell({
+export function SimulationShell<TSeason extends SimulationSeasonShape>({
+  useSeasonState,
+  hubHref,
+  exportPrefix,
   children
 }: {
-  children: (context: SeasonContext) => ReactNode;
+  useSeasonState: () => SimulationHookResult<TSeason>;
+  hubHref: string;
+  exportPrefix: string;
+  children: (context: SeasonContext<TSeason>) => ReactNode;
 }) {
-  const state = useSeason();
+  const state = useSeasonState();
 
   if (!state.wasmReady || !state.season) {
     return (
@@ -149,6 +178,8 @@ export function SeasonShell({
         setSeed={state.setSeed}
         randomize={state.randomize}
         season={state.season}
+        hubHref={hubHref}
+        exportPrefix={exportPrefix}
       />
       {state.error && <p className="text-error text-sm">{state.error}</p>}
       {children({ season: state.season, playersById: state.playersById })}
@@ -156,10 +187,44 @@ export function SeasonShell({
   );
 }
 
+export function SeasonShell({
+  children
+}: {
+  children: (context: SeasonContext<Season>) => ReactNode;
+}) {
+  return (
+    <SimulationShell
+      useSeasonState={useSeason}
+      hubHref="/simulation/fide"
+      exportPrefix="fide-chess-season"
+    >
+      {children}
+    </SimulationShell>
+  );
+}
+
+export function ChesscomSeasonShell({
+  children
+}: {
+  children: (context: SeasonContext<ChesscomSeason>) => ReactNode;
+}) {
+  return (
+    <SimulationShell
+      useSeasonState={useChesscomSeason}
+      hubHref="/simulation/chess.com"
+      exportPrefix="chesscom-season"
+    >
+      {children}
+    </SimulationShell>
+  );
+}
+
 export function TournamentHeader({
   eyebrow,
   title,
   format,
+  venue,
+  timeControlLabel,
   championId,
   championLabel,
   playersById
@@ -167,6 +232,8 @@ export function TournamentHeader({
   eyebrow: string;
   title: string;
   format: string;
+  venue?: string;
+  timeControlLabel?: string;
   championId?: number;
   championLabel?: string;
   playersById: Map<number, Player>;
@@ -182,6 +249,20 @@ export function TournamentHeader({
             {title}
           </h1>
           <p className="mt-2 max-w-3xl text-sm opacity-85">{format}</p>
+          {(venue || timeControlLabel) && (
+            <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+              {venue && (
+                <span className="border-primary-content/30 rounded-full border px-3 py-1">
+                  Host · {venue}
+                </span>
+              )}
+              {timeControlLabel && (
+                <span className="border-primary-content/30 rounded-full border px-3 py-1">
+                  Clock · {timeControlLabel}
+                </span>
+              )}
+            </div>
+          )}
         </div>
         {championId !== undefined && (
           <div className="border-primary-content/30 flex items-center gap-3 rounded-full border px-4 py-2">
@@ -234,13 +315,19 @@ export function StandingsTable({
   placements,
   playersById,
   ratingKey,
-  showFidePoints = true
+  showFidePoints = true,
+  pointsLabel = 'FIDE pts',
+  showStreaks = false,
+  showSwissTiebreaks = true
 }: {
   standings: Standing[];
   placements?: EventPlacement[];
   playersById: Map<number, Player>;
   ratingKey: 'classicalRating' | 'rapidRating' | 'blitzRating';
   showFidePoints?: boolean;
+  pointsLabel?: string;
+  showStreaks?: boolean;
+  showSwissTiebreaks?: boolean;
 }) {
   const pointsByPlayer = new Map(
     placements?.map((placement) => [placement.playerId, placement.points])
@@ -258,10 +345,16 @@ export function StandingsTable({
             <th className="text-right">W</th>
             <th className="text-right">D</th>
             <th className="text-right">L</th>
-            <th className="text-right">ARO-C1</th>
-            <th className="text-right">BH-C1</th>
-            <th className="text-right">BH</th>
-            {showFidePoints && <th className="text-right">FIDE pts</th>}
+            <th className="text-right">G</th>
+            {showSwissTiebreaks && (
+              <>
+                <th className="text-right">ARO-C1</th>
+                <th className="text-right">BH-C1</th>
+                <th className="text-right">BH</th>
+              </>
+            )}
+            {showStreaks && <th className="text-right">Streak</th>}
+            {showFidePoints && <th className="text-right">{pointsLabel}</th>}
           </tr>
         </thead>
         <tbody>
@@ -284,11 +377,21 @@ export function StandingsTable({
                 <td className="text-right">{row.wins}</td>
                 <td className="text-right">{row.draws}</td>
                 <td className="text-right">{row.losses}</td>
-                <td className="text-right">
-                  {formatScore(row.averageOpponentRating)}
-                </td>
-                <td className="text-right">{formatScore(row.buchholzCut1)}</td>
-                <td className="text-right">{formatScore(row.buchholz)}</td>
+                <td className="text-right">{row.games}</td>
+                {showSwissTiebreaks && (
+                  <>
+                    <td className="text-right">
+                      {formatScore(row.averageOpponentRating)}
+                    </td>
+                    <td className="text-right">
+                      {formatScore(row.buchholzCut1)}
+                    </td>
+                    <td className="text-right">{formatScore(row.buchholz)}</td>
+                  </>
+                )}
+                {showStreaks && (
+                  <td className="text-right">{row.longestWinStreak}</td>
+                )}
                 {showFidePoints && (
                   <td className="text-right font-bold">
                     {formatScore(pointsByPlayer.get(row.playerId) ?? 0)}
@@ -379,6 +482,27 @@ export function RoundSelector({
   );
 }
 
+export function LazyDisclosure({
+  className,
+  summary,
+  children
+}: {
+  className: string;
+  summary: ReactNode;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className={className}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary className="collapse-title font-bold">{summary}</summary>
+      {open && <div className="collapse-content">{children}</div>}
+    </details>
+  );
+}
+
 export function RoundsAccordion({
   rounds,
   playersById
@@ -393,20 +517,20 @@ export function RoundsAccordion({
           (game) => game.result !== '1/2-1/2'
         ).length;
         return (
-          <details
+          <LazyDisclosure
             key={round.number}
             className="collapse-arrow border-base-300 bg-base-100 collapse rounded-3xl border"
+            summary={
+              <>
+                Round {round.number}
+                <span className="ml-2 text-sm font-normal">
+                  {round.games.length} games · {decisive} decisive
+                </span>
+              </>
+            }
           >
-            <summary className="collapse-title font-bold">
-              Round {round.number}
-              <span className="ml-2 text-sm font-normal">
-                {round.games.length} games · {decisive} decisive
-              </span>
-            </summary>
-            <div className="collapse-content">
-              <GameRows games={round.games} playersById={playersById} />
-            </div>
-          </details>
+            <GameRows games={round.games} playersById={playersById} />
+          </LazyDisclosure>
         );
       })}
     </div>

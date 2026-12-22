@@ -1,8 +1,11 @@
 use crate::data;
 use crate::knockout::{simulate_knockout_event, KnockoutConfig, KnockoutKind};
-use crate::roundrobin::simulate_round_robin_event;
+use crate::random::hash_string;
+use crate::roundrobin::{simulate_round_robin_event, RoundRobinConfig};
 use crate::swiss::{achievement_points, simulate_swiss_event, SwissConfig, SwissTiebreakOrder};
-use crate::types::{Player, PointBreakdown, RaceRow, RapidBlitzEvent, Season, TimeControl};
+use crate::types::{
+    HostBid, Player, PointBreakdown, RaceRow, RapidBlitzEvent, Season, TimeControl,
+};
 use std::collections::HashMap;
 
 fn player_map(players: &[Player]) -> HashMap<u32, Player> {
@@ -38,6 +41,37 @@ fn add_breakdown(
     entry.total += points;
 }
 
+const GRAND_SWISS_TIME_CONTROL: &str =
+    "100 min / 40 moves + 50 min / 20 moves + 15 min + 30 sec/move";
+const CHAMPIONSHIP_TIME_CONTROL: &str = "120 min / 40 moves + 30 min + 30 sec/move from move 41";
+const RAPID_TIME_CONTROL: &str = "15+10";
+const BLITZ_TIME_CONTROL: &str = "3+2";
+
+fn championship_bids(seed: &str) -> Vec<HostBid> {
+    let candidates = [
+        ("Moscow", 22.0),
+        ("St. Louis", 20.0),
+        ("Chennai", 19.0),
+        ("London", 21.0),
+    ];
+    let mut bids = candidates
+        .iter()
+        .map(|(city, base)| {
+            let variation = (hash_string(&format!("{seed}:host-bid:{city}")) % 601) as f64 / 100.0;
+            HostBid {
+                city: (*city).to_string(),
+                amount_millions: ((base + variation) * 100.0).round() / 100.0,
+            }
+        })
+        .collect::<Vec<_>>();
+    bids.sort_by(|a, b| {
+        b.amount_millions
+            .total_cmp(&a.amount_millions)
+            .then_with(|| a.city.cmp(&b.city))
+    });
+    bids
+}
+
 pub fn simulate_season(seed: &str) -> Season {
     let players = data::players();
     assert_eq!(
@@ -57,6 +91,8 @@ pub fn simulate_season(seed: &str) -> Season {
             month: "February".to_string(),
             format: "Swiss system · 13 rounds · 15+10".to_string(),
             time_control: TimeControl::Rapid,
+            time_control_label: RAPID_TIME_CONTROL.to_string(),
+            venue: "Moscow".to_string(),
             rounds: 13,
             points_scale: 0.5,
             chess960: false,
@@ -74,6 +110,8 @@ pub fn simulate_season(seed: &str) -> Season {
             month: "February".to_string(),
             format: "Swiss system · 19 rounds · 3+2 · top four advance".to_string(),
             time_control: TimeControl::Blitz,
+            time_control_label: BLITZ_TIME_CONTROL.to_string(),
+            venue: "Moscow".to_string(),
             rounds: 19,
             points_scale: 0.5,
             chess960: false,
@@ -96,6 +134,8 @@ pub fn simulate_season(seed: &str) -> Season {
             short_name: "Blitz knockout".to_string(),
             month: "February".to_string(),
             format: "Four-player knockout · four-game blitz matches".to_string(),
+            time_control_label: BLITZ_TIME_CONTROL.to_string(),
+            venue: "Moscow".to_string(),
             kind: KnockoutKind::BlitzFinal,
             third_place: false,
             points_scale: 0.5,
@@ -120,6 +160,8 @@ pub fn simulate_season(seed: &str) -> Season {
         short_name: "Rapid & Blitz".to_string(),
         month: "February".to_string(),
         format: "One festival, two half-value championships".to_string(),
+        time_control_label: "Rapid 15+10 · Blitz 3+2".to_string(),
+        venue: "Moscow".to_string(),
         rapid,
         blitz_swiss,
         blitz_knockout,
@@ -135,6 +177,8 @@ pub fn simulate_season(seed: &str) -> Season {
             month: "April".to_string(),
             format: "Swiss system · 11 rounds · classical".to_string(),
             time_control: TimeControl::Classical,
+            time_control_label: GRAND_SWISS_TIME_CONTROL.to_string(),
+            venue: "St. Louis".to_string(),
             rounds: 11,
             points_scale: 1.0,
             chess960: false,
@@ -151,6 +195,9 @@ pub fn simulate_season(seed: &str) -> Season {
             short_name: "World Cup".to_string(),
             month: "June".to_string(),
             format: "128-player knockout · two-game matches · tie-breaks".to_string(),
+            time_control_label:
+                "90 min / 40 moves + 30 min + 30 sec/move · tie-breaks 15+10 / 10+10 / 5+3 / 3+2 / armageddon".to_string(),
+            venue: "Chennai".to_string(),
             kind: KnockoutKind::WorldCup,
             third_place: true,
             points_scale: 1.0,
@@ -167,6 +214,8 @@ pub fn simulate_season(seed: &str) -> Season {
             month: "August".to_string(),
             format: "Swiss system · 11 rounds · Chess960".to_string(),
             time_control: TimeControl::Classical,
+            time_control_label: GRAND_SWISS_TIME_CONTROL.to_string(),
+            venue: "London".to_string(),
             rounds: 11,
             points_scale: 1.0,
             chess960: true,
@@ -243,6 +292,8 @@ pub fn simulate_season(seed: &str) -> Season {
         .take(8)
         .map(|(player, _)| player.fide_id)
         .collect::<Vec<_>>();
+    let host_bids = championship_bids(seed);
+    let championship_host_city = host_bids[0].city.clone();
     let championship_players = race_order
         .iter()
         .take(8)
@@ -251,10 +302,14 @@ pub fn simulate_season(seed: &str) -> Season {
     let championship = simulate_round_robin_event(
         &championship_players,
         seed,
-        "championship",
-        "FIDE World Championship Tournament",
-        "Championship",
-        "October",
+        RoundRobinConfig {
+            id: "championship".to_string(),
+            name: "FIDE World Championship Tournament".to_string(),
+            short_name: "Championship".to_string(),
+            month: "October".to_string(),
+            time_control_label: CHAMPIONSHIP_TIME_CONTROL.to_string(),
+            venue: championship_host_city.clone(),
+        },
     );
     let championship_place: HashMap<u32, u32> = championship
         .placements
@@ -285,5 +340,7 @@ pub fn simulate_season(seed: &str) -> Season {
         champion_player_id: championship.champion_player_id,
         championship,
         race,
+        championship_host_city,
+        championship_host_bids: host_bids,
     }
 }

@@ -1,5 +1,5 @@
 import { simulationWasm } from './wasm';
-import type { Player, RankingMetadata, Season } from './types';
+import type { ChesscomSeason, Player, RankingMetadata, Season } from './types';
 
 export * from './types';
 export * from './wasm';
@@ -17,4 +17,10 @@ export function rankingMetadata(): RankingMetadata {
 
 export function simulateSeason(seed: string): Season {
   return JSON.parse(simulationWasm().simulate_season_json(seed)) as Season;
+}
+
+export function simulateChesscomSeason(seed: string): ChesscomSeason {
+  return JSON.parse(
+    simulationWasm().simulate_chesscom_season_json(seed)
+  ) as ChesscomSeason;
 }

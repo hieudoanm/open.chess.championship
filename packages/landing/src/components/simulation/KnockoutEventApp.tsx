@@ -5,6 +5,7 @@ import { useState } from 'react';
 import {
   formatScore,
   GameRows,
+  LazyDisclosure,
   playerLabel,
   SeasonShell,
   TabButtons,
@@ -14,7 +15,7 @@ import {
 type Tab = 'Bracket' | 'Games' | 'Rounds';
 const tabs = ['Bracket', 'Games', 'Rounds'] as const;
 
-function MatchCard({
+export function MatchCard({
   match,
   playersById
 }: {
@@ -50,10 +51,14 @@ function MatchCard({
 
 export function BracketView({
   event,
-  playersById
+  playersById,
+  pointsLabel = 'FIDE pts',
+  showPoints = true
 }: {
   event: KnockoutEvent;
   playersById: Map<number, Player>;
+  pointsLabel?: string;
+  showPoints?: boolean;
 }) {
   return (
     <div className="flex flex-col gap-5">
@@ -82,7 +87,7 @@ export function BracketView({
             <tr>
               <th>Place</th>
               <th>Player</th>
-              <th className="text-right">FIDE pts</th>
+              {showPoints && <th className="text-right">{pointsLabel}</th>}
             </tr>
           </thead>
           <tbody>
@@ -93,9 +98,11 @@ export function BracketView({
               >
                 <td>{placement.place}</td>
                 <td>{playerLabel(playersById, placement.playerId)}</td>
-                <td className="text-right font-black">
-                  {formatScore(placement.points)}
-                </td>
+                {showPoints && (
+                  <td className="text-right font-black">
+                    {formatScore(placement.points)}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -132,22 +139,23 @@ export function MatchGamesView({
       </label>
       <div className="flex flex-col gap-3">
         {round.matches.map((match) => (
-          <details
+          <LazyDisclosure
             key={match.id}
             className="collapse-arrow border-base-300 bg-base-100 collapse rounded-3xl border"
-          >
-            <summary className="collapse-title text-sm font-bold">
-              {match.label}: {playerLabel(playersById, match.firstPlayerId)}{' '}
-              {formatScore(match.firstScore)} — {formatScore(match.secondScore)}{' '}
-              {playerLabel(playersById, match.secondPlayerId)}{' '}
-              <span className="ml-2 font-normal">
-                winner: {playerLabel(playersById, match.winnerPlayerId)}
+            summary={
+              <span className="text-sm">
+                {match.label}: {playerLabel(playersById, match.firstPlayerId)}{' '}
+                {formatScore(match.firstScore)} —{' '}
+                {formatScore(match.secondScore)}{' '}
+                {playerLabel(playersById, match.secondPlayerId)}{' '}
+                <span className="ml-2 font-normal">
+                  winner: {playerLabel(playersById, match.winnerPlayerId)}
+                </span>
               </span>
-            </summary>
-            <div className="collapse-content">
-              <GameRows games={match.games} playersById={playersById} />
-            </div>
-          </details>
+            }
+          >
+            <GameRows games={match.games} playersById={playersById} />
+          </LazyDisclosure>
         ))}
       </div>
     </div>
@@ -168,10 +176,14 @@ export function KnockoutRoundsView({
           (count, match) => count + match.games.length,
           0
         );
+        const regulationDecisions = new Set([
+          'Classical games',
+          'Four-game match',
+          'Regulation match complete',
+          'After 14 segment games'
+        ]);
         const tiebreaks = round.matches.filter(
-          (match) =>
-            match.decidedAt !== 'Classical games' &&
-            match.decidedAt !== 'Four-game match'
+          (match) => !regulationDecisions.has(match.decidedAt)
         ).length;
         return (
           <details
@@ -204,14 +216,18 @@ export function KnockoutRoundsView({
   );
 }
 
-function KnockoutEventView({
+export function KnockoutEventView({
   event,
   playersById,
-  eyebrow
+  eyebrow,
+  pointsLabel = 'FIDE pts',
+  showPlacementPoints = true
 }: {
   event: KnockoutEvent;
   playersById: Map<number, Player>;
   eyebrow: string;
+  pointsLabel?: string;
+  showPlacementPoints?: boolean;
 }) {
   const [active, setActive] = useState<Tab>('Bracket');
   const gameCount = event.rounds.reduce(
@@ -226,12 +242,19 @@ function KnockoutEventView({
         eyebrow={eyebrow}
         title={event.name}
         format={`${event.format} · ${gameCount} simulated games`}
+        venue={event.venue}
+        timeControlLabel={event.timeControlLabel}
         championId={event.championPlayerId}
         playersById={playersById}
       />
       <TabButtons tabs={tabs} active={active} setActive={setActive} />
       {active === 'Bracket' && (
-        <BracketView event={event} playersById={playersById} />
+        <BracketView
+          event={event}
+          playersById={playersById}
+          pointsLabel={pointsLabel}
+          showPoints={showPlacementPoints}
+        />
       )}
       {active === 'Games' && (
         <MatchGamesView event={event} playersById={playersById} />

@@ -43,7 +43,9 @@ const calendar = [
     name: 'FIDE World Rapid & Blitz',
     format: 'Rapid: 13-round Swiss · Blitz: 19-round Swiss + top-four knockout',
     points: 'Half value in each discipline',
-    href: '/simulation/rapid-blitz'
+    venue: 'Moscow',
+    clock: '15+10 rapid · 3+2 blitz',
+    href: '/simulation/fide/rapid-blitz'
   },
   {
     month: 'April',
@@ -51,7 +53,9 @@ const calendar = [
     name: 'FIDE Grand Swiss',
     format: '11-round classical Swiss under the current Grand Swiss model',
     points: 'Full value through top 32',
-    href: '/simulation/grand-swiss'
+    venue: 'St. Louis',
+    clock: '100/40 + 50/20 + 15 + 30s/move',
+    href: '/simulation/fide/grand-swiss'
   },
   {
     month: 'June',
@@ -59,7 +63,9 @@ const calendar = [
     name: 'FIDE World Cup',
     format: 'Single elimination · two-game matches · full tie-break ladder',
     points: 'Full value through round of 32',
-    href: '/simulation/world-cup'
+    venue: 'Chennai',
+    clock: '90+30 classical · rapid/blitz/armageddon tie-breaks',
+    href: '/simulation/fide/world-cup'
   },
   {
     month: 'August',
@@ -67,7 +73,9 @@ const calendar = [
     name: 'FIDE Chess960 Grand Swiss',
     format: '11-round Chess960 Swiss with less preparation and more variance',
     points: 'Full value through top 32',
-    href: '/simulation/chess960-grand-swiss'
+    venue: 'London',
+    clock: '100/40 + 50/20 + 15 + 30s/move',
+    href: '/simulation/fide/chess960-grand-swiss'
   },
   {
     month: 'October',
@@ -75,7 +83,42 @@ const calendar = [
     name: 'World Championship Tournament',
     format: 'Top 8 in the points race · double round robin · 14 rounds',
     points: 'Winner is declared FIDE Chess Champion',
-    href: '/simulation/championship'
+    venue: 'Highest bidder',
+    clock: '120/40 + 30 + 30s/move from move 41',
+    href: '/simulation/fide/championship'
+  }
+];
+
+const chesscomCalendar = [
+  {
+    month: 'January',
+    name: 'Bullet Brawl Grand Slam',
+    format: 'Two-hour continuous score-based arena · 1+0 · streak scoring',
+    href: '/simulation/chess.com/bullet-brawl'
+  },
+  {
+    month: 'April',
+    name: 'Titled Tuesday Grand Slam',
+    format: '11-round Swiss · 3+0 · Buchholz Cut 1',
+    href: '/simulation/chess.com/titled-tuesday'
+  },
+  {
+    month: 'July',
+    name: 'Esports World Cup',
+    format: 'Top 16 race leaders · GSL groups · playoff · 10+0',
+    href: '/simulation/chess.com/esports-world-cup'
+  },
+  {
+    month: 'October',
+    name: 'Open Rapid Grand Slam',
+    format: '9-round Swiss · 10+0 · full 128-player field',
+    href: '/simulation/chess.com/open-rapid'
+  },
+  {
+    month: 'November',
+    name: 'Speed Chess Championship',
+    format: 'Top 8 · seeded knockout · 2×10+0, 4×3+0 and 8×1+0',
+    href: '/simulation/chess.com/speed-chess'
   }
 ];
 
@@ -113,24 +156,27 @@ export default function HomePage() {
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div>
           <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            128 players · 4 majors · 1 champion
+            128 players · two circuits · two champions
           </p>
           <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
-            Imagine chess with a tennis-style season.
+            Imagine chess with two tennis-style seasons.
           </h1>
           <p className="mt-6 max-w-2xl text-lg">
-            Four global championship events award FIDE points through the year.
-            When August ends, the eight best players qualify for a double
-            round-robin World Championship Tournament — a chess answer to the
-            ATP Tour Finals. Simulate every game deterministically in your
+            One over-the-board FIDE circuit uses fixed host cities and a bid-for
+            championship finale. A parallel chess.com circuit turns Bullet
+            Brawl, Titled Tuesday, the Esports World Cup and Open Rapid into a
+            speed-chess race. Both crown a champion deterministically in your
             browser.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/simulation" className="btn btn-primary">
-              Simulate season <PiArrowRight aria-hidden="true" />
+              Choose a circuit <PiArrowRight aria-hidden="true" />
             </Link>
-            <Link href="/simulation/championship" className="btn btn-outline">
-              Championship race <PiTrophy aria-hidden="true" />
+            <Link href="/simulation/fide" className="btn btn-outline">
+              FIDE season <PiTrophy aria-hidden="true" />
+            </Link>
+            <Link href="/simulation/chess.com" className="btn btn-outline">
+              chess.com season <PiLightning aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -252,6 +298,14 @@ export default function HomePage() {
                       <span className="mt-1 block text-sm font-semibold">
                         {event.points}
                       </span>
+                      <span className="mt-2 flex flex-wrap gap-1 text-xs">
+                        <span className="badge badge-outline rounded-full">
+                          Host · {event.venue}
+                        </span>
+                        <span className="badge badge-outline rounded-full">
+                          Clock · {event.clock}
+                        </span>
+                      </span>
                     </span>
                     <PiArrowRight
                       className="mt-2 h-5 w-5 transition-transform group-hover:translate-x-1"
@@ -262,6 +316,90 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-base-300 bg-base-200 border-y">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-14 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase">
+              Parallel circuit
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight">
+              chess.com gets its own speed majors.
+            </h2>
+            <p className="mt-3">
+              The online calendar uses the same achievement-point ladder, but
+              its formats reward a different skill set: arena bullet streaks,
+              Titled Tuesday consistency, elite Esports World Cup qualification
+              and rapid depth. Its final top eight enter a seeded Speed Chess
+              Championship.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/simulation/chess.com" className="btn btn-primary">
+                Simulate chess.com season <PiArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3">
+            {chesscomCalendar.map((event) => (
+              <Link
+                key={event.name}
+                href={event.href}
+                className="group border-base-300 bg-base-100 hover:bg-base-100/70 rounded-3xl border p-4 transition-colors"
+              >
+                <span className="flex flex-wrap items-center justify-between gap-3">
+                  <span>
+                    <span className="font-black">{event.name}</span>
+                    <span className="mt-1 block text-sm">{event.format}</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="badge badge-outline rounded-full">
+                      {event.month}
+                    </span>
+                    <PiArrowRight
+                      className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 py-12">
+        <div className="border-base-300 bg-base-100 rounded-3xl border p-6">
+          <p className="text-sm font-semibold tracking-[0.25em] uppercase">
+            Host cities
+          </p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight">
+            Fixed majors, a traveling final.
+          </h2>
+          <div className="mt-5 grid gap-3 text-sm md:grid-cols-2 xl:grid-cols-4">
+            <div className="bg-base-200 rounded-2xl p-4">
+              <strong>Moscow</strong>
+              <p className="mt-1">World Rapid & Blitz</p>
+            </div>
+            <div className="bg-base-200 rounded-2xl p-4">
+              <strong>St. Louis</strong>
+              <p className="mt-1">Grand Swiss</p>
+            </div>
+            <div className="bg-base-200 rounded-2xl p-4">
+              <strong>Chennai</strong>
+              <p className="mt-1">World Cup</p>
+            </div>
+            <div className="bg-base-200 rounded-2xl p-4">
+              <strong>London</strong>
+              <p className="mt-1">Chess960 Grand Swiss</p>
+            </div>
+          </div>
+          <p className="mt-4 max-w-3xl text-sm">
+            The four cities also submit deterministic championship bids in every
+            universe. The highest bidder hosts October&apos;s eight-player
+            final, so the season-ending venue can change when the seed changes.
+          </p>
         </div>
       </section>
 

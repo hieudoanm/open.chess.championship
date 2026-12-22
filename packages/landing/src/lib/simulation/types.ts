@@ -1,4 +1,5 @@
-export type TimeControl = 'CLASSICAL' | 'RAPID' | 'BLITZ' | 'ARMAGEDDON';
+export type TimeControl =
+  'CLASSICAL' | 'RAPID' | 'BLITZ' | 'BULLET' | 'ARMAGEDDON';
 export type GameResult = '1-0' | '1/2-1/2' | '0-1';
 
 export interface Player {
@@ -45,6 +46,7 @@ export interface Standing {
   buchholz: number;
   averageOpponentRating: number;
   sonnebornBerger: number;
+  longestWinStreak: number;
 }
 
 export interface EventPlacement {
@@ -65,6 +67,8 @@ export interface SwissEvent {
   month: string;
   format: string;
   timeControl: TimeControl;
+  timeControlLabel: string;
+  venue: string;
   playerIds: number[];
   rounds: SwissRound[];
   standings: Standing[];
@@ -99,6 +103,8 @@ export interface KnockoutEvent {
   shortName: string;
   month: string;
   format: string;
+  timeControlLabel: string;
+  venue: string;
   playerIds: number[];
   rounds: KnockoutRound[];
   placements: EventPlacement[];
@@ -111,6 +117,8 @@ export interface RapidBlitzEvent {
   shortName: string;
   month: string;
   format: string;
+  timeControlLabel: string;
+  venue: string;
   rapid: SwissEvent;
   blitzSwiss: SwissEvent;
   blitzKnockout: KnockoutEvent;
@@ -127,6 +135,8 @@ export interface RoundRobinEvent {
   shortName: string;
   month: string;
   format: string;
+  timeControlLabel: string;
+  venue: string;
   playerIds: number[];
   rounds: RoundRobinRound[];
   standings: Standing[];
@@ -151,6 +161,62 @@ export interface RaceRow {
   championshipPlace?: number;
 }
 
+export interface HostBid {
+  city: string;
+  amountMillions: number;
+}
+
+export interface EsportsGroup {
+  name: string;
+  playerIds: number[];
+  matches: KnockoutMatch[];
+  advancingPlayerIds: number[];
+}
+
+export interface EsportsWorldCupEvent {
+  id: string;
+  name: string;
+  shortName: string;
+  month: string;
+  format: string;
+  timeControlLabel: string;
+  venue: string;
+  playerIds: number[];
+  groups: EsportsGroup[];
+  playoffRounds: KnockoutRound[];
+  placements: EventPlacement[];
+  championPlayerId: number;
+}
+
+export interface ChesscomPointBreakdown {
+  bulletBrawl: number;
+  titledTuesday: number;
+  esportsWorldCup: number;
+  openRapid: number;
+  total: number;
+}
+
+export interface ChesscomRaceRow {
+  rank: number;
+  playerId: number;
+  breakdown: ChesscomPointBreakdown;
+  qualified: boolean;
+  championshipPlace?: number;
+}
+
+export interface ChesscomSeason {
+  seed: string;
+  metadata: RankingMetadata;
+  players: Player[];
+  bulletBrawl: SwissEvent;
+  titledTuesday: SwissEvent;
+  esportsWorldCup: EsportsWorldCupEvent;
+  openRapid: SwissEvent;
+  speedChess: KnockoutEvent;
+  race: ChesscomRaceRow[];
+  championPlayerId: number;
+}
+
 export interface Season {
   seed: string;
   metadata: RankingMetadata;
@@ -162,4 +228,6 @@ export interface Season {
   championship: RoundRobinEvent;
   race: RaceRow[];
   championPlayerId: number;
+  championshipHostCity: string;
+  championshipHostBids: HostBid[];
 }

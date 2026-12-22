@@ -113,9 +113,10 @@ function SeasonHubView({
               FIDE points race
             </h1>
             <p className="mt-2 max-w-3xl text-sm opacity-85">
-              Four grand-slam-style events feed this table. The top eight rows
+              Four fixed-venue majors feed this table. The top eight rows
               advance to October&apos;s double round-robin World Championship
-              Tournament.
+              Tournament, hosted by the winning bidder in{' '}
+              {season.championshipHostCity}.
             </p>
           </div>
           <div className="border-primary-content/30 flex min-w-72 items-center gap-4 rounded-3xl border p-4">
@@ -140,46 +141,69 @@ function SeasonHubView({
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
         <EventCard
-          href="/simulation/rapid-blitz"
+          href="/simulation/fide/rapid-blitz"
           title="Rapid & Blitz"
-          text={`${championName(season, playersById, season.rapidBlitz.rapid.championPlayerId)} / ${championName(season, playersById, season.rapidBlitz.blitzKnockout.championPlayerId)}`}
+          text={`Moscow · ${championName(season, playersById, season.rapidBlitz.rapid.championPlayerId)} / ${championName(season, playersById, season.rapidBlitz.blitzKnockout.championPlayerId)}`}
         />
         <EventCard
-          href="/simulation/grand-swiss"
+          href="/simulation/fide/grand-swiss"
           title="Grand Swiss"
-          text={championName(
+          text={`St. Louis · ${championName(
             season,
             playersById,
             season.grandSwiss.championPlayerId
-          )}
+          )}`}
         />
         <EventCard
-          href="/simulation/world-cup"
+          href="/simulation/fide/world-cup"
           title="World Cup"
-          text={championName(
+          text={`Chennai · ${championName(
             season,
             playersById,
             season.worldCup.championPlayerId
-          )}
+          )}`}
         />
         <EventCard
-          href="/simulation/chess960-grand-swiss"
+          href="/simulation/fide/chess960-grand-swiss"
           title="Chess960 Grand Swiss"
-          text={championName(
+          text={`London · ${championName(
             season,
             playersById,
             season.chess960GrandSwiss.championPlayerId
-          )}
+          )}`}
         />
         <EventCard
-          href="/simulation/championship"
+          href="/simulation/fide/championship"
           title="Championship"
-          text={championName(
+          text={`${season.championshipHostCity} · ${championName(
             season,
             playersById,
             season.championship.championPlayerId
-          )}
+          )}`}
         />
+      </section>
+
+      <section className="border-base-300 bg-base-100 rounded-3xl border p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-black">Championship host bidding</h2>
+            <p className="text-sm opacity-75">
+              Fixed majors are split across Moscow, St. Louis, Chennai and
+              London; the October final is awarded to the highest deterministic
+              bid.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {season.championshipHostBids.map((bid) => (
+              <span
+                key={bid.city}
+                className={`badge rounded-full px-3 py-3 ${bid.city === season.championshipHostCity ? 'badge-primary' : 'badge-outline'}`}
+              >
+                {bid.city} · ${bid.amountMillions.toFixed(2)}m
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="flex flex-col gap-3">
