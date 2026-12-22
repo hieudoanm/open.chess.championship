@@ -19,12 +19,14 @@ pnpm build
 pnpm typecheck
 pnpm lint
 pnpm test
+pnpm test:coverage:all
 pnpm players:sync
 pnpm wasm
 
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+./scripts/test-rust-coverage.sh
 ./crates/chess-championship-wasm/scripts/build-wasm.sh
 node crates/chess-championship-wasm/scripts/smoke-wasm.mjs
 ```
@@ -43,4 +45,4 @@ node crates/chess-championship-wasm/scripts/smoke-wasm.mjs
 
 ## Validation
 
-Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, the WASM build script, the WASM smoke test, `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` after engine or UI changes.
+Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `./scripts/test-rust-coverage.sh`, the WASM build script, the WASM smoke test, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:coverage:all`, and `pnpm build` after engine or UI changes. Coverage gates require at least 80% for each Rust crate (regions/functions/lines), the landing TypeScript package (statements/branches/functions/lines), and the Python data package.

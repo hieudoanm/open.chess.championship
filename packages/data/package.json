@@ -6,6 +6,8 @@
     "build": "uv run python -c \"import compileall; raise SystemExit(not compileall.compile_dir('.', quiet=1, force=True))\"",
     "lint": "uv run ruff check . && uv run ruff format --check .",
     "format": "uv run ruff check --fix . && uv run ruff format .",
-    "sync": "uv run python sync_players.py"
+    "sync": "uv run python sync_players.py",
+    "test": "uv run python -m unittest discover -s tests",
+    "test:coverage": "uv run coverage run -m unittest discover -s tests && uv run coverage report"
   }
 }

@@ -47,11 +47,13 @@ pnpm dev
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+./scripts/test-rust-coverage.sh
 ./crates/chess-championship-wasm/scripts/build-wasm.sh
 node crates/chess-championship-wasm/scripts/smoke-wasm.mjs
 pnpm typecheck
 pnpm lint
 pnpm test
+pnpm test:coverage:all
 pnpm build
 ```
 
@@ -60,3 +62,5 @@ Refresh the embedded ratings snapshot with:
 ```bash
 pnpm players:sync
 ```
+
+Coverage gates require at least 80% for each Rust crate (regions/functions/lines), the landing TypeScript package (statements/branches/functions/lines), and the Python data package.

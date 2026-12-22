@@ -11,6 +11,9 @@
     },
     "lint": {},
     "test": {},
-    "typecheck": {}
+    "typecheck": {},
+    "test:coverage": {
+      "outputs": ["coverage/**", ".coverage"]
+    }
   }
 }

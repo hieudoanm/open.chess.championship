@@ -1,0 +1,9 @@
+[run]
+branch = true
+source =
+    sync_players
+
+[report]
+fail_under = 80
+show_missing = true
+skip_empty = true
