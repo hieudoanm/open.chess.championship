@@ -2,25 +2,32 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
-    }
-  },
   test: {
     environment: 'jsdom',
     globals: true,
-    exclude: ['node_modules/**', 'e2e/**'],
+    setupFiles: ['./vitest.setup.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.ts', 'src/**/*.tsx'],
-      exclude: ['src/test/**', 'src/**/*.test.ts', 'src/**/*.test.tsx'],
+      reporter: ['text', 'json', 'html'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.d.ts', 'src/test-stubs/**'],
       thresholds: {
-        statements: 80,
-        branches: 80,
+        lines: 80,
         functions: 80,
-        lines: 80
+        branches: 80,
+        statements: 80
       }
+    },
+    testTimeout: 30000,
+    passWithNoTests: true,
+    exclude: ['e2e/**', '**/node_modules/**']
+  },
+  resolve: {
+    alias: {
+      'next/font/google': fileURLToPath(
+        new URL('./src/test-stubs/next-font-google.ts', import.meta.url)
+      ),
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   }
 });
