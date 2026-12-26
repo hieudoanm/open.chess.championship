@@ -7,6 +7,18 @@ A deterministic chess-season simulator that imagines chess with two parallel ten
 
 The FIDE circuit uses the top 128 players from the archived 2700chess.com live-ratings endpoint. The chess.com circuit uses a separate 128-player speed-chess field synchronized from the chess.com Published Data API through the vendored OpenAPI contract. Both circuits use the same achievement ladder — 1,000/800/600/400/200/100 points for champion through top 32 — and independent season races.
 
+## Screenshots
+
+| Landing                                                                                        | Circuit selector                                                                              |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ![Concept landing page](packages/landing/screenshots/00-landing.png)                           | ![Circuit selector](packages/landing/screenshots/01-circuit-selector.png)                     |
+| **FIDE season hub**                                                                            | **FIDE Grand Swiss**                                                                          |
+| ![FIDE season standings and race](packages/landing/screenshots/02-fide-season.png)             | ![Grand Swiss rounds and pairings](packages/landing/screenshots/04-fide-grand-swiss.png)      |
+| **FIDE World Cup bracket**                                                                     | **chess.com season hub**                                                                      |
+| ![World Cup knockout bracket](packages/landing/screenshots/05-fide-world-cup.png)              | ![chess.com season standings and race](packages/landing/screenshots/08-chesscom-season.png)   |
+| **Titled Tuesday**                                                                             | **Speed Chess Championship**                                                                  |
+| ![Titled Tuesday Swiss standings](packages/landing/screenshots/10-chesscom-titled-tuesday.png) | ![Speed Chess Championship bracket](packages/landing/screenshots/13-chesscom-speed-chess.png) |
+
 ## FIDE circuit
 
 1. **February — FIDE World Rapid & Blitz · Moscow**: 13-round Rapid Swiss at 15+10 and 19-round Blitz Swiss at 3+2 feeding a four-player Blitz knockout. Each discipline is independently half-value.
