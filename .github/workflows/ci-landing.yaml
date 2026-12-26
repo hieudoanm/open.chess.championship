@@ -34,7 +34,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -69,14 +71,13 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
-      - name: Test
-        run: pnpm test
       - name: Coverage
         run: pnpm test:coverage
       - name: Build static export
         run: pnpm build
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request' && github.ref ==
+        if:
+          github.event_name != 'pull_request' && github.ref ==
           'refs/heads/master'
         uses: actions/upload-pages-artifact@v5.0.1
         with:
