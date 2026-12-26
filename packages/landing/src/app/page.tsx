@@ -17,6 +17,7 @@ import {
   PiTable,
   PiTrophy
 } from 'react-icons/pi';
+import Reveal from '@/components/Reveal';
 
 export const metadata = createPageMetadata({
   title: 'Open Chess Championship Simulator',
@@ -208,73 +209,75 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
       />
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
-        <div>
-          <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
-            128 players · two circuits · two champions
-          </p>
-          <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
-            Imagine chess with two tennis-style seasons.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg">
-            One over-the-board FIDE circuit uses fixed host cities and a bid-for
-            championship finale. A parallel chess.com circuit turns Bullet
-            Brawl, Titled Tuesday, the Esports World Cup and Open Rapid into a
-            speed-chess race. Both crown a champion deterministically in your
-            browser.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/simulation" className="btn btn-primary">
-              Choose a circuit <PiArrowRight aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/fide" className="btn btn-outline">
-              FIDE season <PiTrophy aria-hidden="true" />
-            </Link>
-            <Link href="/simulation/chess.com" className="btn btn-outline">
-              chess.com season <PiLightning aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <div className="border-base-300 bg-base-100 rounded-3xl border p-5 shadow-sm">
-          <div className="bg-primary text-primary-content rounded-2xl p-5">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm opacity-80">FIDE world number one</p>
-                <p className="mt-1 text-3xl font-black">
-                  {displayName(topPlayers[0].name)}
-                </p>
-                <p className="mt-1 text-sm opacity-80">
-                  {topPlayers[0].federation} ·{' '}
-                  {topPlayers[0].classicalRating.toFixed(1)}
-                </p>
-              </div>
-              <PiCrown className="h-14 w-14" aria-hidden="true" />
-            </div>
-            <div className="mt-8 grid grid-cols-3 gap-3 text-center text-sm">
-              <div className="border-primary-content/30 rounded-xl border p-3">
-                <strong className="block text-2xl">128</strong>players
-              </div>
-              <div className="border-primary-content/30 rounded-xl border p-3">
-                <strong className="block text-2xl">54</strong>Swiss rounds
-              </div>
-              <div className="border-primary-content/30 rounded-xl border p-3">
-                <strong className="block text-2xl">127</strong>cup matches
-              </div>
+        <Reveal mode="animate" duration={0.55} y={24}>
+          <div>
+            <p className="mb-4 text-sm font-semibold tracking-[0.25em] uppercase">
+              128 players · two circuits · two champions
+            </p>
+            <h1 className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
+              Imagine chess with two tennis-style seasons.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg">
+              One over-the-board FIDE circuit uses fixed host cities and a
+              bid-for championship finale. A parallel chess.com circuit turns
+              Bullet Brawl, Titled Tuesday, the Esports World Cup and Open Rapid
+              into a speed-chess race. Both crown a champion deterministically
+              in your browser.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/simulation" className="btn btn-primary">
+                Choose a circuit <PiArrowRight aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/fide" className="btn btn-outline">
+                FIDE season <PiTrophy aria-hidden="true" />
+              </Link>
+              <Link href="/simulation/chess.com" className="btn btn-outline">
+                chess.com season <PiLightning aria-hidden="true" />
+              </Link>
             </div>
           </div>
-          <div className="mt-4 grid gap-2 text-sm">
-            {topPlayers.slice(1).map((player) => (
-              <div
-                key={player.rank}
-                className="bg-base-100 border-base-300 flex items-center justify-between rounded-full border px-4 py-2"
-              >
-                <span>
-                  {player.rank}. {displayName(player.name)}
-                </span>
-                <span>{player.classicalRating.toFixed(1)}</span>
+          <div className="border-base-300 bg-base-100 rounded-3xl border p-5 shadow-sm">
+            <div className="bg-primary text-primary-content rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm opacity-80">FIDE world number one</p>
+                  <p className="mt-1 text-3xl font-black">
+                    {displayName(topPlayers[0].name)}
+                  </p>
+                  <p className="mt-1 text-sm opacity-80">
+                    {topPlayers[0].federation} ·{' '}
+                    {topPlayers[0].classicalRating.toFixed(1)}
+                  </p>
+                </div>
+                <PiCrown className="h-14 w-14" aria-hidden="true" />
               </div>
-            ))}
+              <div className="mt-8 grid grid-cols-3 gap-3 text-center text-sm">
+                <div className="border-primary-content/30 rounded-xl border p-3">
+                  <strong className="block text-2xl">128</strong>players
+                </div>
+                <div className="border-primary-content/30 rounded-xl border p-3">
+                  <strong className="block text-2xl">54</strong>Swiss rounds
+                </div>
+                <div className="border-primary-content/30 rounded-xl border p-3">
+                  <strong className="block text-2xl">127</strong>cup matches
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-2 text-sm">
+              {topPlayers.slice(1).map((player) => (
+                <div
+                  key={player.rank}
+                  className="bg-base-100 border-base-300 flex items-center justify-between rounded-full border px-4 py-2"
+                >
+                  <span>
+                    {player.rank}. {displayName(player.name)}
+                  </span>
+                  <span>{player.classicalRating.toFixed(1)}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="border-base-300 bg-base-100 border-y">
