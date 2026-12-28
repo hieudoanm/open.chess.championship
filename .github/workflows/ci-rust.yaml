@@ -24,7 +24,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-rust-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-rust-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,12 +35,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          targets: wasm32-unknown-unknown
-      - name: Cache Rust artifacts
-        uses: Swatinem/rust-cache@v2.9.3
+          install: 'rust'
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Clippy
