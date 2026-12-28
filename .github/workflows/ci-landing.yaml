@@ -51,8 +51,6 @@ jobs:
           install: node rust
       - name: Install wasm-bindgen CLI
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint
