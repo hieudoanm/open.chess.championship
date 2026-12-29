@@ -28,7 +28,7 @@
     "@open.chess.championship/wasm": "workspace:*",
     "daisyui": "5.8.3",
     "highlight.js": "11.13.0",
-    "marked": "18.4.4",
+    "marked": "18.4.5",
     "motion": "15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
