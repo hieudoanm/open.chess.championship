@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open.chess.championship
+Site: https://hieudoanm.github.io/open.chess.championship/
+Source: https://github.com/hieudoanm/open.chess.championship
+
+/* SITE */
+Last update: 2026/02/24
+Language: English
+Doctype: HTML5
